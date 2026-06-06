@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Office World Cup Predictor - Template V2</title>
+<style>
+:root{--bg:#08111f;--card:#121b31;--ink:#f8fbff;--muted:#aeb8d2;--gold:#ffd166;--green:#06d6a0;--red:#ef476f;--line:rgba(255,255,255,.13);--blue:#4cc9f0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left,rgba(76,201,240,.22),transparent 35%),linear-gradient(135deg,#07101f,#121a31);font-family:Inter,system-ui,Segoe UI,sans-serif;color:var(--ink)}
+header{text-align:center;padding:26px 18px 22px}h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px;letter-spacing:-.8px}p{color:var(--muted);line-height:1.55}.app{max-width:1500px;margin:auto;padding:0 18px 60px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.34);overflow:hidden}.inner{padding:16px}
+.grid{display:grid;gap:16px}.top{grid-template-columns:1.1fr .9fr}.groups{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}.rounds{grid-template-columns:repeat(auto-fit,minmax(285px,1fr))}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;background:linear-gradient(180deg,rgba(8,17,31,.98),rgba(8,17,31,.78));backdrop-filter:blur(12px)}
+button,.tab{border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.08);color:var(--ink)}.tab.active,button.primary{background:var(--gold);color:#17110c}button.green{background:var(--green);color:#06241a}button.red{background:var(--red);color:white}
+.view{display:none}.view.active{display:block}input,select{width:100%;background:rgba(255,255,255,.075);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:11px 12px}select option{background:#101a31;color:white}label{font-size:13px;color:var(--muted);font-weight:800;margin-bottom:6px;display:block}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:end}.notice{border:1px solid rgba(6,214,160,.3);background:rgba(6,214,160,.09);border-radius:18px;padding:14px 16px;color:#dfffee;margin-bottom:16px}.warn{border-color:rgba(255,209,102,.32);background:rgba(255,209,102,.09);color:#fff5ce}.danger{border-color:rgba(239,71,111,.34);background:rgba(239,71,111,.08);color:#ffe0e8}
+.group-head{padding:14px 16px;background:linear-gradient(135deg,rgba(255,209,102,.22),rgba(76,201,240,.12));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.team-row{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.075)}.team-row:last-child{border-bottom:0}
+.flag{width:50px;height:34px;border-radius:7px;object-fit:cover;box-shadow:0 5px 14px rgba(0,0,0,.25)}.team{font-weight:900}.small{font-size:12px;color:var(--muted)}.split{display:grid;grid-template-columns:330px 1fr;gap:16px}.side{position:sticky;top:78px;align-self:start}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}th{color:var(--gold);text-transform:uppercase;font-size:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:7px 9px;font-weight:800}.chip img{width:28px;height:20px}.match{padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045)}.matchup{display:grid;grid-template-columns:1fr 28px 1fr;gap:8px;align-items:start;margin:8px 0 10px;color:var(--muted);font-size:12px;line-height:1.25}.matchup b{color:var(--ink);min-width:0;overflow-wrap:anywhere}.matchup b:first-child{text-align:left}.matchup b:last-child{text-align:right}.empty-slot{opacity:.65}.ko-note{border:1px solid rgba(255,209,102,.25);background:rgba(255,209,102,.08);border-radius:14px;padding:10px;margin-bottom:12px;color:#fff5ce;font-size:12px;line-height:1.45}.api-log,.import-log{white-space:pre-wrap;background:#050b15;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:260px;overflow:auto;color:#d4e4ff;font-family:ui-monospace,Consolas,monospace;font-size:12px}.award{padding:18px;min-height:140px}.emoji{font-size:38px}
+.details-row td{background:rgba(255,255,255,.035);padding:0;border-bottom:1px solid rgba(255,255,255,.13)}
+.user-summary{padding:16px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+.summary-card{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045);padding:12px}
+.summary-card h4{margin:0 0 8px;color:var(--gold)}
+.summary-list{margin:0;padding-left:18px;color:var(--muted);line-height:1.65}
+.score-pill{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.25);color:#fff5ce;font-size:12px;font-weight:900}
+.detail-toggle{padding:7px 10px;border-radius:999px;font-size:12px}
+.team-mini{display:inline-flex;align-items:center;gap:6px;margin:2px 6px 2px 0}
+.team-mini img{width:24px;height:16px;border-radius:3px}
+.compare-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.compare-table th,.compare-table td{padding:7px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+.compare-table th{color:var(--gold)}
+.ok{color:#9fffe4;font-weight:900}.miss{color:#ffb3c4;font-weight:900}.pending{color:#ffe9a3;font-weight:900}
+.result-chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin-top:3px;font-size:11px;color:var(--muted)}
+.score-input{width:58px;text-align:center;font-weight:800;padding:8px 6px;font-size:13px}
+.score-match{display:grid;grid-template-columns:1fr 64px 22px 64px 1fr;gap:7px;align-items:center;padding:9px;border-bottom:1px solid rgba(255,255,255,.08)}
+.score-match:last-child{border-bottom:0}
+.score-team-left{text-align:right;font-weight:800;font-size:13px}
+.score-team-right{text-align:left;font-weight:800;font-size:13px}
+.score-vs{text-align:center;color:var(--muted);font-weight:900}
+.score-round-card{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.04);overflow:hidden}
+.score-round-card h3{font-size:15px;padding:12px 14px;margin:0;background:rgba(255,255,255,.05);color:var(--gold)}
+.score-help{font-size:12px;color:var(--muted);line-height:1.5}
+.step{padding:14px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.045)}.step b{color:var(--gold)}
+
+.ko-score-box{
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.ko-score-teams{
+  display:grid;
+  grid-template-columns:1fr 32px 1fr;
+  gap:8px;
+  align-items:start;
+  margin-bottom:8px;
+  font-size:12px;
+  line-height:1.25;
+}
+.ko-score-team{
+  font-weight:800;
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.ko-score-team.left{text-align:right}
+.ko-score-team.right{text-align:left}
+.ko-score-vs{
+  text-align:center;
+  color:var(--muted);
+  font-weight:800;
+}
+.ko-score-inputs{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+.ko-score-inputs .score-input{
+  width:58px;
+  max-width:58px;
+}
+
+
+.team-profile{
+  margin-top:16px;
+  display:grid;
+  gap:16px;
+}
+.team-hero{
+  display:grid;
+  grid-template-columns:110px 1fr auto;
+  gap:18px;
+  align-items:center;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,209,102,.14),rgba(76,201,240,.08));
+}
+.team-hero .big-flag{
+  width:100px;
+  height:68px;
+  border-radius:12px;
+  object-fit:cover;
+  box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+.team-title h2{
+  margin:0;
+  font-size:clamp(24px,3vw,34px);
+}
+.team-title p{
+  margin:6px 0 0;
+}
+.team-badge{
+  text-align:center;
+  padding:12px 14px;
+  border-radius:18px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+  min-width:130px;
+}
+.team-badge b{
+  display:block;
+  font-size:26px;
+  color:var(--gold);
+}
+.info-kpis{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:12px;
+}
+.info-kpi{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:rgba(255,255,255,.045);
+}
+.info-kpi span{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:800;
+}
+.info-kpi b{
+  display:block;
+  font-size:22px;
+  margin-top:4px;
+}
+.strength-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px;
+}
+.strength-card{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:rgba(255,255,255,.045);
+}
+.bar-row{
+  margin:10px 0;
+}
+.bar-label{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+.bar-track{
+  height:10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);
+}
+.bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--blue),var(--gold));
+}
+.player-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:12px;
+}
+.player-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.player-table th,.player-table td{
+  padding:9px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.player-table th{
+  color:var(--gold);
+}
+.player-pill{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--line);
+  font-size:11px;
+  color:var(--muted);
+}
+.radar-lite{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+.radar-item{
+  text-align:center;
+  padding:10px 6px;
+  border-radius:16px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+}
+.radar-item b{
+  display:block;
+  font-size:20px;
+  color:var(--gold);
+}
+.radar-item span{
+  font-size:11px;
+  color:var(--muted);
+}
+@media(max-width:800px){
+  .team-hero{grid-template-columns:1fr;text-align:center}
+  .team-hero .big-flag{margin:auto}
+  .radar-lite{grid-template-columns:repeat(2,1fr)}
+}
+
+
+.api-diagnostics{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.diag-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.045);
+  border-radius:16px;
+  padding:12px;
+}
+.diag-card b{
+  display:block;
+  color:var(--gold);
+  font-size:18px;
+}
+.diag-card span{
+  color:var(--muted);
+  font-size:12px;
+}
+.fixture-list{
+  display:grid;
+  gap:8px;
+}
+.fixture-card{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:8px;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+  background:rgba(255,255,255,.035);
+}
+.fixture-card .home{text-align:right;font-weight:800}
+.fixture-card .away{text-align:left;font-weight:800}
+.fixture-card .date{text-align:center;color:var(--muted);font-size:11px}
+
+
+.schedule-list{display:grid;gap:14px;margin-top:16px}
+.schedule-day{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.035)}
+.schedule-day h3{margin:0;padding:13px 16px;background:linear-gradient(135deg,rgba(255,209,102,.16),rgba(76,201,240,.08));color:var(--gold)}
+.schedule-match{display:grid;grid-template-columns:120px 1fr 1.2fr;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.schedule-time{text-align:center;border:1px solid var(--line);border-radius:14px;padding:8px;background:rgba(255,255,255,.045)}
+.schedule-time b{display:block;font-size:18px;color:var(--gold)}
+.schedule-time span{font-size:11px;color:var(--muted)}
+.schedule-teams{font-weight:900;min-width:0}
+.schedule-teams .versus{color:var(--muted);padding:0 6px;font-size:12px}
+.schedule-location{color:var(--muted);font-size:12px;line-height:1.4}
+.match-meta{margin-top:8px;padding:8px 10px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.035);color:var(--muted);font-size:11px;line-height:1.45}
+.match-meta b{color:var(--gold)}
+@media(max-width:760px){.schedule-match{grid-template-columns:1fr}.schedule-time{text-align:left}}
+
+@media(max-width:900px){.top,.split{grid-template-columns:1fr}.side{position:static}}
+</style></head><body>
+<header><div style="font-size:58px">🏆</div><h1>Office World Cup Predictor</h1><p>Office pool with local flags, online refresh, and a structured teammate template import flow.</p></header>
+<main class="app">
+<div class="grid top"><section class="card"><div class="inner"><h2>Commissioner Control Room</h2><div class="form"><div><label>Office Name</label><input id="officeName" placeholder="NGMSA World Cup Desk"></div><div><label>Prize</label><input id="prize" placeholder="Winner chooses lunch"></div><div><label>Mode</label><select id="mode"><option>Classic Points</option><option>Chaos Mode</option><option>Lunch Penalty League</option></select></div></div><p class="small">Saves locally in this browser. Export JSON to move between laptops.</p><button class="primary" onclick="saveAll(true)">💾 Save</button> <button onclick="exportData()">⬇️ Export Game</button> <button onclick="document.getElementById('importFile').click()">⬆️ Import Game</button><input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)"> <button class="red" onclick="resetGame()">Reset</button></div></section>
+<section class="card"><div class="inner"><h2>Scoring</h2><p><b>3</b> correct group rank, <b>2</b> correct qualifier, <b>5/8/12/18/30</b> knockout rounds, <b>15</b> champion bonus.</p></div></section></div>
+<nav class="tabs"><button class="tab active" onclick="show('teams',this)">🌍 Teams</button><button class="tab" onclick="show('teaminfo',this)">📊 Team Info</button><button class="tab" onclick="show('schedule',this)">🗓️ Schedule KSA</button><button class="tab" onclick="show('templates',this)">📥 Templates</button><button class="tab" onclick="show('players',this)">👥 Players</button><button class="tab" onclick="show('picks',this)">📝 Group Picks</button><button class="tab" onclick="show('scores',this)">⚽ Score Picks</button><button class="tab" onclick="show('knockout',this)">⚔️ Knockout</button><button class="tab" onclick="show('bonus',this)">🎲 Bonus</button><button class="tab" onclick="show('online',this)">🔄 Online Refresh</button><button class="tab" onclick="show('results',this)">✅ Results</button><button class="tab" onclick="show('leaderboard',this)">🏆 Leaderboard</button><button class="tab" onclick="show('awards',this)">😂 Awards</button></nav>
+<section id="teams" class="view active"><div class="notice">Flags are local SVG files inside the <b>flags</b> folder. Team names must match exactly when importing templates.</div><div id="groupsBox" class="grid groups"></div></section>
+<section id="teaminfo" class="view">
+  <div class="grid top">
+    <section class="card">
+      <div class="inner">
+        <h2>Team Information Center</h2>
+        <div class="notice warn">
+          Choose a team to view a visual profile. Use the online refresh button to pull squad and team data using the same API settings from the Online Refresh tab. If no API data is available yet, the app shows a clean local profile and diagnostics explaining exactly what the API returned.
+        </div>
+        <div class="form">
+          <div>
+            <label>Select Team</label>
+            <select id="teamInfoSelect" onchange="renderTeamInfo()"></select>
+          </div>
+          <div>
+            <label>Data Mode</label>
+            <select id="teamInfoMode" onchange="renderTeamInfo()">
+              <option value="local">Local profile</option>
+              <option value="api">API-enhanced profile</option>
+            </select>
+          </div>
+          <div>
+            <label>Actions</label>
+            <button class="primary" style="width:100%" onclick="refreshSelectedTeamInfo()">Refresh Team Info Online</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="inner">
+        <h2>Team Data Log</h2>
+        <div id="teamInfoLog" class="api-log">No team info refresh yet.</div>
+      </div>
+    </section>
+  </div>
+  <div id="teamInfoPanel"></div>
+</section>
+<section id="schedule" class="view">
+  <div class="grid top">
+    <section class="card">
+      <div class="inner">
+        <h2>Match Schedule — Saudi Arabia Time</h2>
+        <div class="notice warn">
+          The announced group-stage fixtures are preloaded locally and converted to <b>Saudi Arabia time — Asia/Riyadh, UTC+3</b>.
+          Online Refresh can still update them from the API later.
+        </div>
+        <div class="form">
+          <div>
+            <label>Filter Team</label>
+            <select id="scheduleTeamFilter" onchange="renderScheduleSaudi()"></select>
+          </div>
+          <div>
+            <label>Filter Group</label>
+            <select id="scheduleGroupFilter" onchange="renderScheduleSaudi()"></select>
+          </div>
+          <div>
+            <label>Actions</label>
+            <button class="primary" style="width:100%" onclick="loadStaticAnnouncedSchedule(true);saveAll(false);renderScheduleSaudi();renderScorePicks();renderOfficialScores();alert('Announced schedule loaded in Saudi time.')">Load Announced Schedule</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="inner">
+        <h2>Schedule Status</h2>
+        <div id="scheduleStatus" class="api-log">Schedule is preloaded locally.</div>
+      </div>
+    </section>
+  </div>
+  <div id="scheduleSaudiPanel" class="schedule-list"></div>
+</section>
+<section id="templates" class="view"><div class="grid top">
+<section class="card"><div class="inner"><h2>Teammate Template Center</h2><div class="notice warn">New template structure: one row per item, clear record types, exact valid team names, and import validation. Coworkers only fill the <b>Pick</b> column.</div>
+<div class="grid groups">
+<div class="step"><b>1. Download</b><p>Send the CSV template to each coworker.</p><button class="primary" onclick="downloadTemplate()">Download Teammate Template CSV</button></div>
+<div class="step"><b>2. Coworker fills</b><p>They fill Profile rows, Group rows, Knockout rows, and Bonus rows.</p><button onclick="downloadTeamList()">Download Valid Team Names</button></div>
+<div class="step"><b>3. Import</b><p>Import their completed CSV here. The app adds them and fills all predictions.</p><button class="green" onclick="document.getElementById('templateImport').click()">Import Completed Template</button><input type="file" id="templateImport" accept=".csv,text/csv" style="display:none" onchange="importTemplateCSV(event)"></div>
+</div></div></section>
+<section class="card"><div class="inner"><h2>Import Log</h2><div id="templateLog" class="import-log">No teammate template imported yet.</div></div></section>
+</div></section>
+<section id="players" class="view"><div class="split"><aside class="card side"><div class="inner"><h2>Add Coworker Manually</h2><label>Name</label><input id="pName"><label>Nickname</label><input id="pNick" placeholder="The Oracle"><label>Department</label><input id="pDept"><label>Favorite Team</label><select id="pFav"></select><br><br><button class="primary" style="width:100%" onclick="addPlayer()">Add Player</button></div></aside><section class="card"><div class="inner"><h2>Office Players</h2><div id="playerList" class="chips"></div></div></section></div></section>
+<section id="picks" class="view"><div class="split"><aside class="card side"><div class="inner"><h2>Group Picks</h2><label>Coworker</label><select id="activePlayer" onchange="renderPickSheet()"></select><p class="small">Rank every group 1-4.</p><button class="green" style="width:100%" onclick="saveAll(true)">Save Picks</button></div></aside><div id="pickSheet" class="grid groups"></div></div></section>
+<section id="scores" class="view">
+  <div class="split">
+    <aside class="card side">
+      <div class="inner">
+        <h2>Score Predictions</h2>
+        <label>Coworker</label>
+        <select id="activeScorePlayer" onchange="renderScorePicks()"></select>
+        <p class="score-help">
+          Predict exact group-stage scores. Scoring: <b>5</b> exact score, <b>3</b> correct result + goal difference, <b>2</b> correct result only.
+        </p>
+        <button class="green" style="width:100%" onclick="saveAll(true)">Save Score Picks</button>
+      </div>
+    </aside>
+    <section class="card">
+      <div class="inner">
+        <h2>Group Match Score Picks</h2>
+        <div id="scorePickSheet" class="grid groups"></div>
+      </div>
+    </section>
+  </div>
+</section>
+<section id="knockout" class="view"><div class="split"><aside class="card side"><div class="inner"><h2>Knockout Picks</h2><label>Coworker</label><select id="activeKO" onchange="renderKO()"></select></div></aside><section class="card"><div class="inner"><h2>Bracket</h2><div id="koSheet" class="grid rounds"></div></div></section></div></section>
+<section id="bonus" class="view"><div class="split"><aside class="card side"><div class="inner"><h2>Bonus Picks</h2><label>Coworker</label><select id="activeBonus" onchange="renderBonus()"></select></div></aside><section class="card"><div class="inner"><h2>Creative Bonus</h2><div id="bonusSheet" class="form"></div></div></section></div></section>
+<section id="online" class="view"><div class="grid top"><section class="card"><div class="inner"><h2>Online Results Refresh</h2><div class="notice warn">Primary option: API-FOOTBALL / API-SPORTS. Paste a free API key and keep <b>league=1</b>, <b>season=2026</b>. Custom JSON URL is included for a proxy or alternative feed.<br><br><b>Important:</b> Before matches are played, the API may return fixtures but no finished scores or standings. That is a successful connection, not an error.</div><div class="form"><div><label>Provider</label><select id="apiProvider"><option value="apisports">API-FOOTBALL / API-SPORTS</option><option value="custom">Custom JSON URL</option></select></div><div><label>API Key</label><input id="apiKey" placeholder="x-apisports-key"></div><div><label>League</label><input id="apiLeague" value="1"></div><div><label>Season</label><input id="apiSeason" value="2026"></div><div><label>Custom JSON URL</label><input id="customUrl" placeholder="https://your-proxy/results.json"></div><div><label>Auto Refresh</label><select id="refreshMins"><option value="0">Off</option><option value="5">Every 5 min</option><option value="15">Every 15 min</option><option value="30">Every 30 min</option></select></div></div><br><button class="primary" onclick="refreshFromAPI()">🔄 Refresh Now</button> <button onclick="saveApiSettings()">Save API Settings</button> <button onclick="startAutoRefresh()">Start Auto</button> <button class="red" onclick="stopAutoRefresh()">Stop</button></div></section><section class="card"><div class="inner"><h2>Refresh Log</h2><div id="apiLog" class="api-log">No online refresh yet.</div></div></section></div></section>
+<section id="results" class="view"><div class="notice danger">Commissioner can enter results manually or use Online Refresh.</div><div class="split"><aside class="card side"><div class="inner"><h2>Results</h2><button class="green" onclick="applySeed()">Load Sample Prediction</button><br><br><button class="primary" onclick="scoreAll()">Recalculate</button></div></aside><div>
+      <div id="official" class="grid groups"></div>
+      <section class="card" style="margin-top:16px">
+        <div class="inner">
+          <h2>Official Match Scores</h2>
+          <p class="small">Enter real group-stage scores here. These power the score-prediction points and detailed comparison.</p>
+          <div id="officialScores" class="grid groups"></div>
+        </div>
+      </section>
+      <section class="card" style="margin-top:16px">
+        <div class="inner">
+          <h2>Official Knockout Scores</h2>
+          <p class="small">Enter actual knockout scores after entering actual winners. These score the knockout score-prediction layer.</p>
+          <div id="officialKOScores" class="grid rounds"></div>
+        </div>
+      </section>
+    </div></div></section>
+<section id="leaderboard" class="view"><section class="card"><div class="inner"><h2>Leaderboard</h2><p class="small">Click “Details” to see each coworker’s full prediction summary, score breakdown, champion pick, knockout path, and missing picks.</p><table><thead><tr><th>Rank</th><th>Player</th><th>Department</th><th>Favorite</th><th>Group</th><th>Group Scores</th><th>KO Scores</th><th>Knockout</th><th>Bonus</th><th>Total</th><th>Summary</th></tr></thead><tbody id="board"></tbody></table></div></section></section>
+<section id="awards" class="view"><div class="grid groups"><div class="card award"><div class="emoji">🔮</div><h3>Office Oracle</h3><p>Highest score.</p></div><div class="card award"><div class="emoji">🤡</div><h3>Most Delusional Pick</h3><p>Boldest failed prediction.</p></div><div class="card award"><div class="emoji">🧨</div><h3>Chaos Merchant</h3><p>Best upset call.</p></div><div class="card award"><div class="emoji">🟨</div><h3>VAR Victim</h3><p>Most excuses.</p></div></div></section>
+</main>
+<script>
+const GROUPS={"A": ["Mexico", "South Africa", "South Korea", "Czechia"], "B": ["Canada", "Bosnia and Herzegovina", "Qatar", "Switzerland"], "C": ["Brazil", "Morocco", "Haiti", "Scotland"], "D": ["USA", "Paraguay", "Australia", "Türkiye"], "E": ["Germany", "Curaçao", "Ivory Coast", "Ecuador"], "F": ["Netherlands", "Japan", "Sweden", "Tunisia"], "G": ["Belgium", "Egypt", "Iran", "New Zealand"], "H": ["Spain", "Cape Verde", "Saudi Arabia", "Uruguay"], "I": ["France", "Senegal", "Iraq", "Norway"], "J": ["Argentina", "Algeria", "Austria", "Jordan"], "K": ["Portugal", "DR Congo", "Uzbekistan", "Colombia"], "L": ["England", "Croatia", "Ghana", "Panama"]}, SLUGS={"Mexico": "mexico", "South Africa": "south-africa", "South Korea": "south-korea", "Czechia": "czechia", "Canada": "canada", "Bosnia and Herzegovina": "bosnia-and-herzegovina", "Qatar": "qatar", "Switzerland": "switzerland", "Brazil": "brazil", "Morocco": "morocco", "Haiti": "haiti", "Scotland": "scotland", "USA": "usa", "Paraguay": "paraguay", "Australia": "australia", "Türkiye": "turkiye", "Germany": "germany", "Curaçao": "curacao", "Ivory Coast": "ivory-coast", "Ecuador": "ecuador", "Netherlands": "netherlands", "Japan": "japan", "Sweden": "sweden", "Tunisia": "tunisia", "Belgium": "belgium", "Egypt": "egypt", "Iran": "iran", "New Zealand": "new-zealand", "Spain": "spain", "Cape Verde": "cape-verde", "Saudi Arabia": "saudi-arabia", "Uruguay": "uruguay", "France": "france", "Senegal": "senegal", "Iraq": "iraq", "Norway": "norway", "Argentina": "argentina", "Algeria": "algeria", "Austria": "austria", "Jordan": "jordan", "Portugal": "portugal", "DR Congo": "dr-congo", "Uzbekistan": "uzbekistan", "Colombia": "colombia", "England": "england", "Croatia": "croatia", "Ghana": "ghana", "Panama": "panama"}, TEAMS=Object.values(GROUPS).flat();
+const TEMPLATE_ROWS=[["PROFILE", "Name", "", "", "", "", "", "Required. Coworker's full name"], ["PROFILE", "Nickname", "", "", "", "", "", "Optional. Example: The Oracle"], ["PROFILE", "Department", "", "", "", "", "", "Optional. Example: Operations"], ["PROFILE", "Favorite Team", "", "", "", "", "", "Choose exactly one valid team name from the Teams tab/list"], ["GROUP", "", "A", 1, "", "", "", "Pick rank 1 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"], ["GROUP", "", "A", 2, "", "", "", "Pick rank 2 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"], ["GROUP", "", "A", 3, "", "", "", "Pick rank 3 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"], ["GROUP", "", "A", 4, "", "", "", "Pick rank 4 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"], ["GROUP", "", "B", 1, "", "", "", "Pick rank 1 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"], ["GROUP", "", "B", 2, "", "", "", "Pick rank 2 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"], ["GROUP", "", "B", 3, "", "", "", "Pick rank 3 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"], ["GROUP", "", "B", 4, "", "", "", "Pick rank 4 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"], ["GROUP", "", "C", 1, "", "", "", "Pick rank 1 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"], ["GROUP", "", "C", 2, "", "", "", "Pick rank 2 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"], ["GROUP", "", "C", 3, "", "", "", "Pick rank 3 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"], ["GROUP", "", "C", 4, "", "", "", "Pick rank 4 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"], ["GROUP", "", "D", 1, "", "", "", "Pick rank 1 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"], ["GROUP", "", "D", 2, "", "", "", "Pick rank 2 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"], ["GROUP", "", "D", 3, "", "", "", "Pick rank 3 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"], ["GROUP", "", "D", 4, "", "", "", "Pick rank 4 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"], ["GROUP", "", "E", 1, "", "", "", "Pick rank 1 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"], ["GROUP", "", "E", 2, "", "", "", "Pick rank 2 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"], ["GROUP", "", "E", 3, "", "", "", "Pick rank 3 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"], ["GROUP", "", "E", 4, "", "", "", "Pick rank 4 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"], ["GROUP", "", "F", 1, "", "", "", "Pick rank 1 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"], ["GROUP", "", "F", 2, "", "", "", "Pick rank 2 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"], ["GROUP", "", "F", 3, "", "", "", "Pick rank 3 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"], ["GROUP", "", "F", 4, "", "", "", "Pick rank 4 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"], ["GROUP", "", "G", 1, "", "", "", "Pick rank 1 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"], ["GROUP", "", "G", 2, "", "", "", "Pick rank 2 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"], ["GROUP", "", "G", 3, "", "", "", "Pick rank 3 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"], ["GROUP", "", "G", 4, "", "", "", "Pick rank 4 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"], ["GROUP", "", "H", 1, "", "", "", "Pick rank 1 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"], ["GROUP", "", "H", 2, "", "", "", "Pick rank 2 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"], ["GROUP", "", "H", 3, "", "", "", "Pick rank 3 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"], ["GROUP", "", "H", 4, "", "", "", "Pick rank 4 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"], ["GROUP", "", "I", 1, "", "", "", "Pick rank 1 for Group I. Valid teams: France, Senegal, Iraq, Norway"], ["GROUP", "", "I", 2, "", "", "", "Pick rank 2 for Group I. Valid teams: France, Senegal, Iraq, Norway"], ["GROUP", "", "I", 3, "", "", "", "Pick rank 3 for Group I. Valid teams: France, Senegal, Iraq, Norway"], ["GROUP", "", "I", 4, "", "", "", "Pick rank 4 for Group I. Valid teams: France, Senegal, Iraq, Norway"], ["GROUP", "", "J", 1, "", "", "", "Pick rank 1 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"], ["GROUP", "", "J", 2, "", "", "", "Pick rank 2 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"], ["GROUP", "", "J", 3, "", "", "", "Pick rank 3 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"], ["GROUP", "", "J", 4, "", "", "", "Pick rank 4 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"], ["GROUP", "", "K", 1, "", "", "", "Pick rank 1 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"], ["GROUP", "", "K", 2, "", "", "", "Pick rank 2 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"], ["GROUP", "", "K", 3, "", "", "", "Pick rank 3 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"], ["GROUP", "", "K", 4, "", "", "", "Pick rank 4 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"], ["GROUP", "", "L", 1, "", "", "", "Pick rank 1 for Group L. Valid teams: England, Croatia, Ghana, Panama"], ["GROUP", "", "L", 2, "", "", "", "Pick rank 2 for Group L. Valid teams: England, Croatia, Ghana, Panama"], ["GROUP", "", "L", 3, "", "", "", "Pick rank 3 for Group L. Valid teams: England, Croatia, Ghana, Panama"], ["GROUP", "", "L", 4, "", "", "", "Pick rank 4 for Group L. Valid teams: England, Croatia, Ghana, Panama"], ["KNOCKOUT", "", "", "", "R32", 1, "", "R32 winner slot 1"], ["KNOCKOUT", "", "", "", "R32", 2, "", "R32 winner slot 2"], ["KNOCKOUT", "", "", "", "R32", 3, "", "R32 winner slot 3"], ["KNOCKOUT", "", "", "", "R32", 4, "", "R32 winner slot 4"], ["KNOCKOUT", "", "", "", "R32", 5, "", "R32 winner slot 5"], ["KNOCKOUT", "", "", "", "R32", 6, "", "R32 winner slot 6"], ["KNOCKOUT", "", "", "", "R32", 7, "", "R32 winner slot 7"], ["KNOCKOUT", "", "", "", "R32", 8, "", "R32 winner slot 8"], ["KNOCKOUT", "", "", "", "R32", 9, "", "R32 winner slot 9"], ["KNOCKOUT", "", "", "", "R32", 10, "", "R32 winner slot 10"], ["KNOCKOUT", "", "", "", "R32", 11, "", "R32 winner slot 11"], ["KNOCKOUT", "", "", "", "R32", 12, "", "R32 winner slot 12"], ["KNOCKOUT", "", "", "", "R32", 13, "", "R32 winner slot 13"], ["KNOCKOUT", "", "", "", "R32", 14, "", "R32 winner slot 14"], ["KNOCKOUT", "", "", "", "R32", 15, "", "R32 winner slot 15"], ["KNOCKOUT", "", "", "", "R32", 16, "", "R32 winner slot 16"], ["KNOCKOUT", "", "", "", "R16", 1, "", "R16 winner slot 1"], ["KNOCKOUT", "", "", "", "R16", 2, "", "R16 winner slot 2"], ["KNOCKOUT", "", "", "", "R16", 3, "", "R16 winner slot 3"], ["KNOCKOUT", "", "", "", "R16", 4, "", "R16 winner slot 4"], ["KNOCKOUT", "", "", "", "R16", 5, "", "R16 winner slot 5"], ["KNOCKOUT", "", "", "", "R16", 6, "", "R16 winner slot 6"], ["KNOCKOUT", "", "", "", "R16", 7, "", "R16 winner slot 7"], ["KNOCKOUT", "", "", "", "R16", 8, "", "R16 winner slot 8"], ["KNOCKOUT", "", "", "", "QF", 1, "", "QF winner slot 1"], ["KNOCKOUT", "", "", "", "QF", 2, "", "QF winner slot 2"], ["KNOCKOUT", "", "", "", "QF", 3, "", "QF winner slot 3"], ["KNOCKOUT", "", "", "", "QF", 4, "", "QF winner slot 4"], ["KNOCKOUT", "", "", "", "SF", 1, "", "SF winner slot 1"], ["KNOCKOUT", "", "", "", "SF", 2, "", "SF winner slot 2"], ["KNOCKOUT", "", "", "", "Final", 1, "", "Champion"], ["BONUS", "Champion", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"], ["BONUS", "Runner-up", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"], ["BONUS", "Dark Horse", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"], ["BONUS", "Biggest Flop", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"], ["BONUS", "Golden Boot Country", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"], ["BONUS", "Craziest Upset", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"], ["BONUS", "Trash Talk Line", "", "", "", "", "", "Team name for team fields; free text allowed for upset/trash talk"]];
+const seed={groupRanks:{"A": ["Mexico", "Czechia", "South Korea", "South Africa"], "B": ["Canada", "Switzerland", "Bosnia and Herzegovina", "Qatar"], "C": ["Brazil", "Morocco", "Scotland", "Haiti"], "D": ["USA", "Türkiye", "Paraguay", "Australia"], "E": ["Germany", "Ecuador", "Ivory Coast", "Curaçao"], "F": ["Netherlands", "Japan", "Sweden", "Tunisia"], "G": ["Belgium", "Egypt", "Iran", "New Zealand"], "H": ["Spain", "Uruguay", "Saudi Arabia", "Cape Verde"], "I": ["France", "Senegal", "Norway", "Iraq"], "J": ["Argentina", "Algeria", "Austria", "Jordan"], "K": ["Portugal", "Colombia", "Uzbekistan", "DR Congo"], "L": ["England", "Croatia", "Ghana", "Panama"]},knockout:{R32:["Switzerland","Germany","Netherlands","Brazil","France","Senegal","Mexico","England","USA","Belgium","Croatia","Spain","Argentina","Türkiye","Sweden","Portugal"],R16:["France","Netherlands","Brazil","England","Spain","Belgium","Argentina","Portugal"],QF:["France","Spain","Brazil","Argentina"],SF:["Spain","Argentina"],Final:["Spain"]}};
+let state={players:[],picks:{},results:{groupRanks:{},knockout:{R32:[],R16:[],QF:[],SF:[],Final:[]}},meta:{},api:{}}, refreshTimer=null;
+function flag(t){return `<img class="flag" src="flags/${SLUGS[t]}.svg" alt="${t} flag">`}
+function opt(list,sel){return '<option value="">Choose</option>'+list.map(t=>`<option value="${t}" ${sel===t?'selected':''}>${t}</option>`).join('')} function anyOpt(sel){return opt(TEAMS,sel)}
+
+const TEAM_INFO_DEFAULTS={
+  "Mexico":{region:"CONCACAF",style:"Aggressive home-tempo side",rating:78,attack:76,midfield:77,defense:75,experience:82,form:74,players:["Guillermo Ochoa","Edson Álvarez","Hirving Lozano","Santiago Giménez"]},
+  "South Africa":{region:"CAF",style:"Physical, transition-focused",rating:68,attack:65,midfield:67,defense:69,experience:66,form:68,players:["Ronwen Williams","Teboho Mokoena","Percy Tau","Lyle Foster"]},
+  "South Korea":{region:"AFC",style:"Fast pressing and wide attacks",rating:76,attack:78,midfield:75,defense:73,experience:77,form:75,players:["Son Heung-min","Kim Min-jae","Lee Kang-in","Hwang Hee-chan"]},
+  "Czechia":{region:"UEFA",style:"Organized, direct European style",rating:73,attack:71,midfield:74,defense:75,experience:73,form:72,players:["Patrik Schick","Tomáš Souček","Antonín Barák","Vladimír Coufal"]},
+  "Canada":{region:"CONCACAF",style:"Explosive pace and transitions",rating:74,attack:77,midfield:72,defense:70,experience:70,form:75,players:["Alphonso Davies","Jonathan David","Tajon Buchanan","Stephen Eustáquio"]},
+  "Bosnia and Herzegovina":{region:"UEFA",style:"Technical midfield, target-forward threat",rating:71,attack:73,midfield:72,defense:68,experience:75,form:68,players:["Edin Džeko","Miralem Pjanić","Sead Kolašinac","Ermedin Demirović"]},
+  "Qatar":{region:"AFC",style:"Compact shape and counterattacks",rating:67,attack:66,midfield:66,defense:67,experience:70,form:66,players:["Akram Afif","Almoez Ali","Hassan Al-Haydos","Pedro Miguel"]},
+  "Switzerland":{region:"UEFA",style:"Disciplined, balanced tournament team",rating:80,attack:77,midfield:80,defense:81,experience:84,form:78,players:["Granit Xhaka","Manuel Akanji","Xherdan Shaqiri","Breel Embolo"]},
+  "Brazil":{region:"CONMEBOL",style:"Elite attacking flair",rating:88,attack:91,midfield:86,defense:84,experience:86,form:84,players:["Vinícius Júnior","Rodrygo","Bruno Guimarães","Marquinhos"]},
+  "Morocco":{region:"CAF",style:"Compact defense, dangerous transitions",rating:81,attack:78,midfield:81,defense:84,experience:80,form:82,players:["Achraf Hakimi","Sofyan Amrabat","Hakim Ziyech","Yassine Bounou"]},
+  "Haiti":{region:"CONCACAF",style:"Underdog energy and direct counters",rating:62,attack:62,midfield:60,defense:61,experience:58,form:62,players:["Duckens Nazon","Frantzdy Pierrot","Carlens Arcus","Jean-Kévin Duverne"]},
+  "Scotland":{region:"UEFA",style:"High work-rate, physical midfield",rating:74,attack:71,midfield:77,defense:74,experience:76,form:73,players:["Scott McTominay","Andy Robertson","John McGinn","Kieran Tierney"]},
+  "USA":{region:"CONCACAF",style:"Athletic, pressing, home advantage",rating:78,attack:78,midfield:79,defense:75,experience:74,form:78,players:["Christian Pulisic","Weston McKennie","Tyler Adams","Gio Reyna"]},
+  "Paraguay":{region:"CONMEBOL",style:"Tough defensive South American style",rating:72,attack:69,midfield:71,defense:75,experience:72,form:70,players:["Miguel Almirón","Gustavo Gómez","Julio Enciso","Adam Bareiro"]},
+  "Australia":{region:"AFC",style:"Physical, organized, set-piece threat",rating:71,attack:69,midfield:70,defense:72,experience:75,form:71,players:["Mathew Ryan","Jackson Irvine","Harry Souttar","Craig Goodwin"]},
+  "Türkiye":{region:"UEFA",style:"Technical, emotional, high-variance",rating:77,attack:78,midfield:78,defense:73,experience:74,form:78,players:["Hakan Çalhanoğlu","Arda Güler","Kenan Yıldız","Merih Demiral"]},
+  "Germany":{region:"UEFA",style:"Structured possession and tournament pedigree",rating:86,attack:85,midfield:88,defense:82,experience:87,form:83,players:["Jamal Musiala","Florian Wirtz","Joshua Kimmich","Antonio Rüdiger"]},
+  "Curaçao":{region:"CONCACAF",style:"Compact underdog with technical moments",rating:61,attack:60,midfield:61,defense:60,experience:59,form:61,players:["Leandro Bacuna","Juninho Bacuna","Vurnon Anita","Brandley Kuwas"]},
+  "Ivory Coast":{region:"CAF",style:"Power, speed, and direct attacking",rating:76,attack:78,midfield:75,defense:73,experience:76,form:77,players:["Sébastien Haller","Franck Kessié","Simon Adingra","Odilon Kossounou"]},
+  "Ecuador":{region:"CONMEBOL",style:"Young, athletic, high-intensity team",rating:79,attack:76,midfield:79,defense:80,experience:74,form:79,players:["Moisés Caicedo","Piero Hincapié","Enner Valencia","Pervis Estupiñán"]},
+  "Netherlands":{region:"UEFA",style:"Tall, technical, structured",rating:85,attack:83,midfield:84,defense:87,experience:84,form:83,players:["Virgil van Dijk","Frenkie de Jong","Cody Gakpo","Xavi Simons"]},
+  "Japan":{region:"AFC",style:"Technical pressing and quick combinations",rating:80,attack:79,midfield:81,defense:78,experience:78,form:82,players:["Takefusa Kubo","Kaoru Mitoma","Wataru Endo","Daichi Kamada"]},
+  "Sweden":{region:"UEFA",style:"Organized, physical, direct",rating:75,attack:76,midfield:73,defense:75,experience:76,form:72,players:["Alexander Isak","Dejan Kulusevski","Victor Lindelöf","Emil Forsberg"]},
+  "Tunisia":{region:"CAF",style:"Defensive discipline and counters",rating:70,attack:67,midfield:70,defense:72,experience:72,form:69,players:["Ellyes Skhiri","Wahbi Khazri","Aïssa Laïdouni","Youssef Msakni"]},
+  "Belgium":{region:"UEFA",style:"Creative attack, experienced core",rating:84,attack:86,midfield:83,defense:80,experience:84,form:81,players:["Kevin De Bruyne","Romelu Lukaku","Jérémy Doku","Youri Tielemans"]},
+  "Egypt":{region:"CAF",style:"Compact shape built around elite forward threat",rating:76,attack:80,midfield:73,defense:74,experience:78,form:75,players:["Mohamed Salah","Trézéguet","Mohamed Elneny","Mostafa Mohamed"]},
+  "Iran":{region:"AFC",style:"Experienced, physical, counterattacking",rating:73,attack:74,midfield:72,defense:73,experience:79,form:73,players:["Mehdi Taremi","Sardar Azmoun","Alireza Jahanbakhsh","Saeid Ezatolahi"]},
+  "New Zealand":{region:"OFC",style:"Physical underdog and set pieces",rating:63,attack:61,midfield:62,defense:64,experience:60,form:63,players:["Chris Wood","Liberato Cacace","Sarpreet Singh","Ryan Thomas"]},
+  "Spain":{region:"UEFA",style:"Possession, pressing, elite technical control",rating:88,attack:86,midfield:91,defense:85,experience:82,form:88,players:["Rodri","Pedri","Lamine Yamal","Nico Williams"]},
+  "Cape Verde":{region:"CAF",style:"Disciplined underdog with quick breaks",rating:66,attack:65,midfield:66,defense:67,experience:64,form:67,players:["Ryan Mendes","Bebé","Jovane Cabral","Logan Costa"]},
+  "Saudi Arabia":{region:"AFC",style:"Energetic, disciplined, counterattacking",rating:70,attack:68,midfield:70,defense:70,experience:72,form:69,players:["Salem Al-Dawsari","Firas Al-Buraikan","Mohamed Kanno","Hassan Tambakti"]},
+  "Uruguay":{region:"CONMEBOL",style:"Aggressive pressing and elite forwards",rating:84,attack:85,midfield:83,defense:82,experience:83,form:84,players:["Federico Valverde","Darwin Núñez","Ronald Araújo","Manuel Ugarte"]},
+  "France":{region:"UEFA",style:"Explosive depth and elite transitions",rating:90,attack:92,midfield:87,defense:88,experience:88,form:87,players:["Kylian Mbappé","Antoine Griezmann","Aurélien Tchouaméni","William Saliba"]},
+  "Senegal":{region:"CAF",style:"Physical, fast, balanced",rating:80,attack:80,midfield:78,defense:80,experience:81,form:79,players:["Sadio Mané","Kalidou Koulibaly","Édouard Mendy","Nicolas Jackson"]},
+  "Iraq":{region:"AFC",style:"Organized, passionate, compact",rating:66,attack:65,midfield:66,defense:66,experience:65,form:67,players:["Aymen Hussein","Ali Jasim","Ibrahim Bayesh","Zidane Iqbal"]},
+  "Norway":{region:"UEFA",style:"Elite striker threat and vertical attacks",rating:79,attack:85,midfield:78,defense:73,experience:72,form:78,players:["Erling Haaland","Martin Ødegaard","Alexander Sørloth","Sander Berge"]},
+  "Argentina":{region:"CONMEBOL",style:"World-class mentality and controlled attack",rating:89,attack:88,midfield:88,defense:86,experience:91,form:87,players:["Lionel Messi","Lautaro Martínez","Julián Álvarez","Emiliano Martínez"]},
+  "Algeria":{region:"CAF",style:"Technical attack and creative wide play",rating:75,attack:77,midfield:75,defense:72,experience:76,form:73,players:["Riyad Mahrez","Ismaël Bennacer","Saïd Benrahma","Amine Gouiri"]},
+  "Austria":{region:"UEFA",style:"High pressing and compact midfield",rating:78,attack:76,midfield:80,defense:77,experience:76,form:79,players:["David Alaba","Marcel Sabitzer","Christoph Baumgartner","Konrad Laimer"]},
+  "Jordan":{region:"AFC",style:"Compact, spirited underdog",rating:64,attack:64,midfield:63,defense:64,experience:62,form:66,players:["Mousa Al-Taamari","Yazan Al-Naimat","Ali Olwan","Nizar Al-Rashdan"]},
+  "Portugal":{region:"UEFA",style:"Elite technical attack and depth",rating:87,attack:89,midfield:86,defense:84,experience:86,form:85,players:["Cristiano Ronaldo","Bruno Fernandes","Bernardo Silva","Rúben Dias"]},
+  "DR Congo":{region:"CAF",style:"Powerful, athletic, dangerous transitions",rating:71,attack:72,midfield:70,defense:70,experience:70,form:71,players:["Yoane Wissa","Cédric Bakambu","Chancel Mbemba","Arthur Masuaku"]},
+  "Uzbekistan":{region:"AFC",style:"Rising team, compact and technical",rating:68,attack:67,midfield:68,defense:68,experience:64,form:70,players:["Eldor Shomurodov","Abbosbek Fayzullaev","Oston Urunov","Odiljon Hamrobekov"]},
+  "Colombia":{region:"CONMEBOL",style:"Creative attack and strong midfield",rating:82,attack:83,midfield:82,defense:79,experience:82,form:83,players:["Luis Díaz","James Rodríguez","Jhon Arias","Davinson Sánchez"]},
+  "England":{region:"UEFA",style:"Elite attacking depth and set pieces",rating:88,attack:89,midfield:87,defense:85,experience:84,form:86,players:["Harry Kane","Jude Bellingham","Phil Foden","Bukayo Saka"]},
+  "Croatia":{region:"UEFA",style:"Midfield control and tournament experience",rating:81,attack:78,midfield:84,defense:80,experience:88,form:78,players:["Luka Modrić","Mateo Kovačić","Joško Gvardiol","Andrej Kramarić"]},
+  "Ghana":{region:"CAF",style:"Athletic, direct, volatile attacking team",rating:73,attack:74,midfield:72,defense:71,experience:72,form:70,players:["Mohammed Kudus","Thomas Partey","Iñaki Williams","Jordan Ayew"]},
+  "Panama":{region:"CONCACAF",style:"Organized underdog with physical edge",rating:65,attack:64,midfield:65,defense:65,experience:66,form:65,players:["Adalberto Carrasquilla","Aníbal Godoy","Michael Murillo","José Fajardo"]}
+};
+
+function renderTeamInfoSelect(){
+  if(!document.getElementById('teamInfoSelect'))return;
+  const current=teamInfoSelect.value;
+  teamInfoSelect.innerHTML=TEAMS.map(t=>`<option value="${t}">${t}</option>`).join('');
+  if(current) teamInfoSelect.value=current;
+}
+
+function getTeamInfo(team){
+  const local=TEAM_INFO_DEFAULTS[team] || {region:'TBD',style:'Tournament profile pending',rating:65,attack:65,midfield:65,defense:65,experience:65,form:65,players:[]};
+  const api=state.teamInfo?.[team] || {};
+  if(document.getElementById('teamInfoMode')?.value==='api'){
+    return {...local,...api,players:(api.players&&api.players.length?api.players:local.players)};
+  }
+  return local;
+}
+
+function bar(name,value){
+  value=Number(value||0);
+  return `<div class="bar-row">
+    <div class="bar-label"><span>${name}</span><b>${value}</b></div>
+    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(0,Math.min(100,value))}%"></div></div>
+  </div>`;
+}
+
+
+function teamInfoDiagnostics(info){
+  const d=info.diagnostics;
+  if(!d) return `<p class="small">No API diagnostics yet. Click Refresh Team Info Online to test API team data.</p>`;
+  return `<div class="api-diagnostics">
+    <div class="diag-card"><b>${d.apiTeamId||'—'}</b><span>API Team ID</span></div>
+    <div class="diag-card"><b>${d.competitionTeams??'—'}</b><span>Competition teams returned</span></div>
+    <div class="diag-card"><b>${d.squadPlayers??0}</b><span>Squad players loaded</span></div>
+    <div class="diag-card"><b>${d.fixtures??0}</b><span>Fixtures loaded</span></div>
+    <div class="diag-card"><b>${d.statsStatus||'—'}</b><span>Statistics status</span></div>
+    <div class="diag-card"><b>${d.squadStatus||'—'}</b><span>Squad status</span></div>
+  </div>`;
+}
+
+function teamInfoFixtures(info){
+  const fx=info.fixtures||[];
+  if(!fx.length) return `<p class="small">No API fixtures loaded yet for this team. Use Refresh Team Info Online.</p>`;
+  return `<div class="fixture-list">${fx.slice(0,8).map(f=>{
+    const date=f.date ? new Date(f.date).toLocaleString() : 'Date pending';
+    const score=(f.homeGoals!==null&&f.homeGoals!==undefined&&f.awayGoals!==null&&f.awayGoals!==undefined) ? `${f.homeGoals}-${f.awayGoals}` : 'vs';
+    return `<div class="fixture-card">
+      <div class="home">${f.home}</div>
+      <div class="date">${date}<br><b>${score}</b><br>${f.status||''}</div>
+      <div class="away">${f.away}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderTeamInfo(){
+  if(!document.getElementById('teamInfoPanel'))return;
+  const team=teamInfoSelect.value || TEAMS[0];
+  const info=getTeamInfo(team);
+  const players=(info.players||[]).map((p,i)=>{
+    if(typeof p==='string') return {name:p,position:i===0?'Key Player':'Squad',age:'—',number:'—'};
+    return p;
+  });
+  const playerRows=players.length ? players.map((p,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><b>${p.name||'Unknown'}</b></td>
+    <td><span class="player-pill">${p.position||p.pos||'Squad'}</span></td>
+    <td>${p.age||'—'}</td>
+    <td>${p.number||'—'}</td>
+  </tr>`).join('') : `<tr><td colspan="5">No player data loaded yet.</td></tr>`;
+
+  teamInfoPanel.innerHTML=`<div class="team-profile">
+    <section class="team-hero">
+      <img class="big-flag" src="flags/${SLUGS[team]}.svg" alt="${team} flag">
+      <div class="team-title">
+        <h2>${team}</h2>
+        <p>${info.region||'Region pending'} · ${info.style||'Profile pending'}</p>
+        <p class="small">Data source: ${state.teamInfo?.[team]?.source || 'Local profile'}</p>
+      </div>
+      <div class="team-badge">
+        <span class="small">Overall</span>
+        <b>${info.rating||'—'}</b>
+      </div>
+    </section>
+
+    <section class="info-kpis">
+      <div class="info-kpi"><span>Region</span><b>${info.region||'—'}</b></div>
+      <div class="info-kpi"><span>Squad Size</span><b>${players.length||'—'}</b></div>
+      <div class="info-kpi"><span>Prediction Rating</span><b>${info.rating||'—'}/100</b></div>
+      <div class="info-kpi"><span>Last API Refresh</span><b style="font-size:14px">${state.teamInfo?.[team]?.lastRefresh||'Not refreshed'}</b></div>
+    </section>
+
+    <section class="grid top">
+      <div class="card"><div class="inner">
+        <h2>Strength Profile</h2>
+        <div class="strength-grid">
+          <div class="strength-card">
+            ${bar('Attack',info.attack)}
+            ${bar('Midfield',info.midfield)}
+            ${bar('Defense',info.defense)}
+            ${bar('Experience',info.experience)}
+            ${bar('Current Form',info.form)}
+          </div>
+          <div class="strength-card">
+            <h3>Radar Snapshot</h3>
+            <div class="radar-lite">
+              <div class="radar-item"><b>${info.attack||'—'}</b><span>Attack</span></div>
+              <div class="radar-item"><b>${info.midfield||'—'}</b><span>Midfield</span></div>
+              <div class="radar-item"><b>${info.defense||'—'}</b><span>Defense</span></div>
+              <div class="radar-item"><b>${info.experience||'—'}</b><span>Experience</span></div>
+              <div class="radar-item"><b>${info.form||'—'}</b><span>Form</span></div>
+            </div>
+            <p class="small">These ratings are for office-pool comparison, not official FIFA ratings.</p>
+          </div>
+        </div>
+      </div></div>
+      <div class="card"><div class="inner">
+        <h2>Quick Notes</h2>
+        <p><b>Playing style:</b> ${info.style||'Pending'}</p>
+        <p><b>Office pool angle:</b> ${teamInfoOfficeAngle(team,info)}</p>
+        ${teamInfoDiagnostics(info)}
+      </div></div>
+    </section>
+
+    <section class="card">
+      <div class="inner">
+        <h2>Team Fixtures / API Schedule</h2>
+        ${teamInfoFixtures(info)}
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="inner">
+        <h2>Players / Squad</h2>
+        <table class="player-table">
+          <thead><tr><th>#</th><th>Player</th><th>Position</th><th>Age</th><th>No.</th></tr></thead>
+          <tbody>${playerRows}</tbody>
+        </table>
+      </div>
+    </section>
+  </div>`;
+}
+
+function teamInfoOfficeAngle(team,info){
+  if((info.rating||0)>=86) return 'Likely office favorite. Picking them is safe, but not very brave.';
+  if((info.rating||0)>=78) return 'Strong knockout candidate and a good balanced pick.';
+  if((info.rating||0)>=70) return 'Useful dark-horse or upset pick if the bracket opens up.';
+  return 'High-risk pick. Great for chaos points, dangerous for serious brackets.';
+}
+
+function teamInfoLogMsg(msg){
+  if(document.getElementById('teamInfoLog')){
+    teamInfoLog.textContent='['+new Date().toLocaleString()+'] '+msg+'\n\n'+teamInfoLog.textContent;
+  }
+}
+
+async function refreshSelectedTeamInfo(){
+  const team=teamInfoSelect.value || TEAMS[0];
+  saveApiSettings();
+  try{
+    if(!apiKey.value) throw new Error('Paste your API-FOOTBALL / API-SPORTS key in Online Refresh first.');
+    const headers={'x-apisports-key':apiKey.value};
+    const base='https://v3.football.api-sports.io';
+    const league=apiLeague.value || '1';
+    const season=apiSeason.value || '2026';
+
+    teamInfoLogMsg(`Connecting to API for ${team} using league=${league}, season=${season}...`);
+
+    // Step 1: use official competition-team endpoint first, not generic search.
+    // This avoids name mismatches and club/national-team confusion.
+    let competitionTeamsResp=await fetch(`${base}/teams?league=${league}&season=${season}`,{headers}).then(r=>r.json());
+    const competitionTeams=(competitionTeamsResp.response||[]).map(x=>x.team).filter(Boolean);
+
+    let apiTeam=matchApiTeam(team, competitionTeams);
+
+    // Step 2: fallback to search endpoint if competition list does not include this team yet.
+    let searchCount=0;
+    if(!apiTeam){
+      const searchName=encodeURIComponent(apiSearchAlias(team));
+      const teamResp=await fetch(`${base}/teams?search=${searchName}`,{headers}).then(r=>r.json());
+      const searchTeams=(teamResp.response||[]).map(x=>x.team).filter(Boolean);
+      searchCount=searchTeams.length;
+      apiTeam=matchApiTeam(team, searchTeams) || searchTeams[0];
+    }
+
+    if(!apiTeam?.id){
+      state.teamInfo??={};
+      state.teamInfo[team]={
+        ...(state.teamInfo[team]||{}),
+        source:'Local profile; API team not matched',
+        lastRefresh:new Date().toLocaleString(),
+        diagnostics:{
+          apiConnected:true,
+          competitionTeams:competitionTeams.length,
+          searchResults:searchCount,
+          apiTeamId:'Not found',
+          squadPlayers:0,
+          fixtures:0,
+          statistics:'Not attempted'
+        }
+      };
+      saveAll(false);
+      renderTeamInfo();
+      throw new Error(`API connected, but could not match "${team}" to an API team ID. Try checking the API's team naming for this country.`);
+    }
+
+    // Step 3: Squad endpoint. For national teams, this may be empty until official squad lists are published.
+    let squadPlayers=[];
+    let squadStatus='Not available';
+    try{
+      const squadResp=await fetch(`${base}/players/squads?team=${apiTeam.id}`,{headers}).then(r=>r.json());
+      squadPlayers=(squadResp.response||[])[0]?.players || [];
+      squadStatus=squadPlayers.length ? 'Loaded' : 'No squad returned yet';
+    }catch(e){
+      squadStatus='Endpoint failed: '+e.message;
+    }
+
+    // Step 4: Team fixtures in World Cup 2026.
+    let fixtures=[];
+    let fixtureStatus='Not available';
+    try{
+      const fixturesResp=await fetch(`${base}/fixtures?league=${league}&season=${season}&team=${apiTeam.id}`,{headers}).then(r=>r.json());
+      fixtures=fixturesResp.response || [];
+      fixtureStatus=fixtures.length ? 'Loaded' : 'No fixtures returned';
+    }catch(e){
+      fixtureStatus='Endpoint failed: '+e.message;
+    }
+
+    // Step 5: Team statistics where available. This may stay empty before matches are played.
+    let stats=null;
+    let statsStatus='Not available';
+    try{
+      const statsResp=await fetch(`${base}/teams/statistics?league=${league}&season=${season}&team=${apiTeam.id}`,{headers}).then(r=>r.json());
+      stats=statsResp.response || null;
+      statsStatus=stats && Object.keys(stats).length ? 'Loaded' : 'No statistics returned yet';
+    }catch(e){
+      statsStatus='Endpoint failed: '+e.message;
+    }
+
+    const players=squadPlayers.slice(0,35).map(p=>({
+      name:p.name,
+      position:p.position||'Squad',
+      age:p.age||'—',
+      number:p.number||'—',
+      photo:p.photo||''
+    }));
+
+    const local=TEAM_INFO_DEFAULTS[team] || {};
+    const derived=deriveRatingsFromApi(local, stats, fixtures);
+
+    state.teamInfo??={};
+    state.teamInfo[team]={
+      ...(state.teamInfo[team]||{}),
+      ...derived,
+      source:'API-FOOTBALL / API-SPORTS + local profile',
+      apiTeamId:apiTeam.id,
+      apiTeamName:apiTeam.name,
+      logo:apiTeam.logo||'',
+      country:apiTeam.country||'',
+      players:players.length ? players : (local.players||[]),
+      fixtures:fixtures.map(f=>({
+        date:f.fixture?.date||'',
+        status:f.fixture?.status?.short||'',
+        home:f.teams?.home?.name||'',
+        away:f.teams?.away?.name||'',
+        homeGoals:f.goals?.home,
+        awayGoals:f.goals?.away
+      })),
+      apiStats:stats,
+      lastRefresh:new Date().toLocaleString(),
+      diagnostics:{
+        apiConnected:true,
+        competitionTeams:competitionTeams.length,
+        searchResults:searchCount,
+        apiTeamId:apiTeam.id,
+        apiTeamName:apiTeam.name,
+        squadStatus,
+        squadPlayers:players.length,
+        fixtureStatus,
+        fixtures:fixtures.length,
+        statsStatus
+      }
+    };
+
+    teamInfoMode.value='api';
+    saveAll(false);
+    renderTeamInfo();
+
+    const message=[
+      `Team info refresh completed for ${team}.`,
+      `Matched API team: ${apiTeam.name} (${apiTeam.id}).`,
+      `Competition teams returned: ${competitionTeams.length}.`,
+      `Squad: ${squadStatus}; players loaded: ${players.length}.`,
+      `Fixtures: ${fixtureStatus}; fixtures loaded: ${fixtures.length}.`,
+      `Statistics: ${statsStatus}.`
+    ].join('\n');
+    teamInfoLogMsg(message);
+
+    if(!players.length){
+      teamInfoLogMsg(`Note: The API connected, but did not return a finalized squad for ${team}. This is common before tournament squad lists are published or if the free plan does not expose that dataset.`);
+    }
+  }catch(e){
+    teamInfoLogMsg('Team info refresh failed: '+e.message);
+    alert('Team info refresh failed: '+e.message);
+  }
+}
+
+function apiSearchAlias(team){
+  const map={
+    'USA':'United States',
+    'South Korea':'Korea Republic',
+    'Czechia':'Czech Republic',
+    'Ivory Coast':'Cote d Ivoire',
+    'Türkiye':'Turkey',
+    'DR Congo':'Congo DR',
+    'Bosnia and Herzegovina':'Bosnia'
+  };
+  return map[team]||team;
+}
+
+function normalizeApiTeamName(name){
+  return String(name||'').toLowerCase()
+    .replace(/&/g,'and')
+    .replace(/[^a-z0-9]+/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+function matchApiTeam(appTeam, apiTeams){
+  const aliases={
+    'USA':['usa','united states','united states of america'],
+    'South Korea':['south korea','korea republic','republic of korea'],
+    'Czechia':['czechia','czech republic'],
+    'Ivory Coast':['ivory coast','cote d ivoire','côte d ivoire'],
+    'Türkiye':['turkiye','turkey','türkiye'],
+    'DR Congo':['dr congo','congo dr','democratic republic of congo'],
+    'Bosnia and Herzegovina':['bosnia and herzegovina','bosnia','bosnia herzegovina'],
+    'Cape Verde':['cape verde','cabo verde'],
+    'England':['england'],
+    'Scotland':['scotland']
+  };
+  const wanted=(aliases[appTeam]||[appTeam]).map(normalizeApiTeamName);
+  return apiTeams.find(t=>wanted.includes(normalizeApiTeamName(t.name))) ||
+         apiTeams.find(t=>wanted.some(w=>normalizeApiTeamName(t.name).includes(w) || w.includes(normalizeApiTeamName(t.name))));
+}
+
+function deriveRatingsFromApi(local, stats, fixtures){
+  // Keep local ratings as baseline, then gently adjust form if actual fixtures exist.
+  const out={};
+  if(!stats && !fixtures?.length) return out;
+  let played=0,wins=0,draws=0,losses=0,gf=0,ga=0;
+  (fixtures||[]).forEach(f=>{
+    const st=String(f.fixture?.status?.short||'').toUpperCase();
+    if(['FT','AET','PEN'].includes(st)){
+      played++;
+      const h=f.goals?.home, a=f.goals?.away;
+      if(typeof h==='number'&&typeof a==='number'){
+        gf+=h;ga+=a;
+        // This is team-specific from API endpoint, but side can vary.
+        const teamName=normalizeApiTeamName(local.apiTeamName||'');
+        const home=normalizeApiTeamName(f.teams?.home?.name||'');
+        const isHome=teamName && home===teamName;
+        const teamGoals=isHome?h:a;
+        const oppGoals=isHome?a:h;
+        if(teamGoals>oppGoals) wins++;
+        else if(teamGoals===oppGoals) draws++;
+        else losses++;
+      }
+    }
+  });
+  if(played){
+    const points=(wins*3+draws)/(played*3);
+    out.form=Math.round(55+points*40);
+  }
+  return out;
+}
+
+
+
+
+function show(id,el){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');if(id==='leaderboard')scoreAll()}
+function renderGroups(){groupsBox.innerHTML='';Object.entries(GROUPS).forEach(([g,arr])=>groupsBox.innerHTML+=`<div class="card"><div class="group-head"><h3>Group ${g}</h3><span class="small">Top 2 + best 3rd</span></div>${arr.map((t,i)=>`<div class="team-row">${flag(t)}<div><div class="team">${t}</div><div class="small">Seed slot ${i+1}</div></div><span class="small">Group ${g}</span></div>`).join('')}</div>`)}
+function renderSelects(){pFav.innerHTML=TEAMS.map(t=>`<option value="${t}">${t}</option>`).join('');['activePlayer','activeScorePlayer','activeKO','activeBonus'].forEach(id=>{let s=document.getElementById(id);if(!s)return;let cur=s.value;s.innerHTML=state.players.map(p=>`<option value="${p.id}">${p.name} - ${p.nick}</option>`).join('');if(cur)s.value=cur})}
+function addPlayerObject(profile,pickObj){let id=crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());let player={id,name:profile.name,nick:profile.nick||'Mystery Manager',dept:profile.dept||'Office',fav:profile.fav||TEAMS[0]};state.players.push(player);state.picks[id]=pickObj||{groupRanks:{},knockout:{R32:[],R16:[],QF:[],SF:[],Final:[]},bonus:{}};saveAll();renderAll();return player}
+function addPlayer(){let name=pName.value.trim();if(!name)return alert('Add a name.');addPlayerObject({name,nick:pNick.value.trim(),dept:pDept.value.trim(),fav:pFav.value});pName.value=pNick.value=pDept.value=''}
+function delPlayer(id){if(!confirm('Remove player?'))return;state.players=state.players.filter(p=>p.id!==id);delete state.picks[id];saveAll();renderAll()}
+function renderPlayers(){playerList.innerHTML=state.players.length?state.players.map(p=>`<span class="chip">${flag(p.fav)} ${p.name} <span class="small">${p.nick} · ${p.dept}</span><button class="red" onclick="delPlayer('${p.id}')">x</button></span>`).join(''):'<p>No players yet.</p>'}
+function groupPickOptions(g,saved,currentIndex){
+  saved=saved||[];
+  const current=saved[currentIndex]||'';
+  const already=new Set(saved.filter((t,idx)=>t && idx!==currentIndex));
+  return '<option value="">Choose</option>'+GROUPS[g]
+    .filter(t=>!already.has(t) || t===current)
+    .map(t=>`<option value="${t}" ${current===t?'selected':''}>${t}</option>`)
+    .join('');
+}
+function officialGroupOptions(g,saved,currentIndex){
+  saved=saved||[];
+  const current=saved[currentIndex]||'';
+  const already=new Set(saved.filter((t,idx)=>t && idx!==currentIndex));
+  return '<option value="">Choose</option>'+GROUPS[g]
+    .filter(t=>!already.has(t) || t===current)
+    .map(t=>`<option value="${t}" ${current===t?'selected':''}>${t}</option>`)
+    .join('');
+}
+function setGP(pid,g,i,v){
+  state.picks[pid]??={groupRanks:{},scorePredictions:{},koScorePredictions:{},knockout:{R32:[],R16:[],QF:[],SF:[],Final:[]},bonus:{}};
+  state.picks[pid].groupRanks[g]??=[];
+  if(v){
+    state.picks[pid].groupRanks[g]=state.picks[pid].groupRanks[g].map((team,idx)=>idx!==i && team===v ? '' : team);
+  }
+  state.picks[pid].groupRanks[g][i]=v;
+  // Group rankings drive the Round of 32 bracket, so clear knockout picks that may no longer be valid.
+  state.picks[pid].knockout={R32:[],R16:[],QF:[],SF:[],Final:[]};state.picks[pid].koScorePredictions={};
+  saveAll(false);
+  renderPickSheet();
+  renderKO();
+}
+function renderPickSheet(){let pid=activePlayer.value;if(!pid){pickSheet.innerHTML='<div class="card"><div class="inner">Add a player first.</div></div>';return}let p=state.picks[pid];pickSheet.innerHTML='';Object.keys(GROUPS).forEach(g=>{let saved=p.groupRanks[g]||[];pickSheet.innerHTML+=`<div class="card"><div class="group-head"><h3>Group ${g}</h3></div><div class="inner"><table><tbody>${[0,1,2,3].map(i=>`<tr><th>${i+1}</th><td><select onchange="setGP('${pid}','${g}',${i},this.value)">${groupPickOptions(g,saved,i)}</select></td></tr>`).join('')}</tbody></table></div></div>`})}
+
+function groupFixtures(g){
+  const arr=GROUPS[g]||[];
+  return [
+    [arr[0],arr[1]],[arr[2],arr[3]],[arr[0],arr[2]],
+    [arr[3],arr[1]],[arr[1],arr[2]],[arr[3],arr[0]]
+  ].filter(m=>m[0]&&m[1]);
+}
+function matchId(g,i){return `${g}${i+1}`;}
+function allGroupMatches(){
+  let out=[];
+  Object.keys(GROUPS).forEach(g=>groupFixtures(g).forEach((m,i)=>out.push({id:matchId(g,i),group:g,index:i,home:m[0],away:m[1]})));
+  return out;
+}
+const STATIC_GROUP_FIXTURE_META=[{"group": "A", "home": "Mexico", "away": "South Africa", "date": "2026-06-11T15:00:00-04:00", "venue": "Estadio Azteca", "city": "Mexico City, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "A", "home": "South Korea", "away": "Czechia", "date": "2026-06-11T22:00:00-04:00", "venue": "Estadio Akron", "city": "Guadalajara, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "A", "home": "Czechia", "away": "South Africa", "date": "2026-06-18T12:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "A", "home": "Mexico", "away": "South Korea", "date": "2026-06-18T21:00:00-04:00", "venue": "Estadio Akron", "city": "Guadalajara, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "A", "home": "Czechia", "away": "Mexico", "date": "2026-06-24T21:00:00-04:00", "venue": "Estadio Azteca", "city": "Mexico City, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "A", "home": "South Africa", "away": "South Korea", "date": "2026-06-24T21:00:00-04:00", "venue": "Estadio BBVA", "city": "Monterrey, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "B", "home": "Canada", "away": "Bosnia and Herzegovina", "date": "2026-06-12T15:00:00-04:00", "venue": "BMO Field", "city": "Toronto, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "B", "home": "Qatar", "away": "Switzerland", "date": "2026-06-13T15:00:00-04:00", "venue": "Levi's Stadium", "city": "Santa Clara, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "B", "home": "Bosnia and Herzegovina", "away": "Switzerland", "date": "2026-06-18T15:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "B", "home": "Canada", "away": "Qatar", "date": "2026-06-18T18:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "B", "home": "Switzerland", "away": "Canada", "date": "2026-06-24T15:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "B", "home": "Bosnia and Herzegovina", "away": "Qatar", "date": "2026-06-24T15:00:00-04:00", "venue": "Lumen Field", "city": "Seattle, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "C", "home": "Brazil", "away": "Morocco", "date": "2026-06-13T18:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "C", "home": "Haiti", "away": "Scotland", "date": "2026-06-13T21:00:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "C", "home": "Scotland", "away": "Morocco", "date": "2026-06-19T18:00:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "C", "home": "Brazil", "away": "Haiti", "date": "2026-06-19T21:00:00-04:00", "venue": "Lincoln Financial Field", "city": "Philadelphia, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "C", "home": "Scotland", "away": "Brazil", "date": "2026-06-24T18:00:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "C", "home": "Morocco", "away": "Haiti", "date": "2026-06-24T18:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "D", "home": "USA", "away": "Paraguay", "date": "2026-06-12T21:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "D", "home": "Australia", "away": "Türkiye", "date": "2026-06-13T00:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "D", "home": "USA", "away": "Australia", "date": "2026-06-19T15:00:00-04:00", "venue": "Lumen Field", "city": "Seattle, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "D", "home": "Türkiye", "away": "Paraguay", "date": "2026-06-20T00:00:00-04:00", "venue": "Levi's Stadium", "city": "Santa Clara, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "D", "home": "Türkiye", "away": "USA", "date": "2026-06-25T22:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "D", "home": "Paraguay", "away": "Australia", "date": "2026-06-25T22:00:00-04:00", "venue": "Levi's Stadium", "city": "Santa Clara, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "E", "home": "Germany", "away": "Curaçao", "date": "2026-06-14T13:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "E", "home": "Ivory Coast", "away": "Ecuador", "date": "2026-06-14T19:00:00-04:00", "venue": "Lincoln Financial Field", "city": "Philadelphia, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "E", "home": "Germany", "away": "Ivory Coast", "date": "2026-06-20T16:00:00-04:00", "venue": "BMO Field", "city": "Toronto, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "E", "home": "Ecuador", "away": "Curaçao", "date": "2026-06-20T20:00:00-04:00", "venue": "Arrowhead Stadium", "city": "Kansas City, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "E", "home": "Ecuador", "away": "Germany", "date": "2026-06-25T16:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "E", "home": "Curaçao", "away": "Ivory Coast", "date": "2026-06-25T16:00:00-04:00", "venue": "Lincoln Financial Field", "city": "Philadelphia, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "F", "home": "Netherlands", "away": "Japan", "date": "2026-06-14T16:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "F", "home": "Sweden", "away": "Tunisia", "date": "2026-06-14T22:00:00-04:00", "venue": "Estadio BBVA", "city": "Monterrey, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "F", "home": "Netherlands", "away": "Sweden", "date": "2026-06-20T13:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "F", "home": "Tunisia", "away": "Japan", "date": "2026-06-21T00:00:00-04:00", "venue": "Estadio BBVA", "city": "Monterrey, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "F", "home": "Tunisia", "away": "Netherlands", "date": "2026-06-25T19:00:00-04:00", "venue": "Arrowhead Stadium", "city": "Kansas City, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "F", "home": "Japan", "away": "Sweden", "date": "2026-06-25T19:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "G", "home": "Belgium", "away": "Egypt", "date": "2026-06-15T15:00:00-04:00", "venue": "Lumen Field", "city": "Seattle, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "G", "home": "Iran", "away": "New Zealand", "date": "2026-06-15T21:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "G", "home": "Belgium", "away": "Iran", "date": "2026-06-21T15:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "G", "home": "New Zealand", "away": "Egypt", "date": "2026-06-21T21:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "G", "home": "New Zealand", "away": "Belgium", "date": "2026-06-26T23:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "G", "home": "Egypt", "away": "Iran", "date": "2026-06-26T23:00:00-04:00", "venue": "Lumen Field", "city": "Seattle, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "H", "home": "Spain", "away": "Cape Verde", "date": "2026-06-15T12:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "H", "home": "Saudi Arabia", "away": "Uruguay", "date": "2026-06-15T18:00:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "H", "home": "Spain", "away": "Saudi Arabia", "date": "2026-06-21T12:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "H", "home": "Uruguay", "away": "Cape Verde", "date": "2026-06-21T18:00:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "H", "home": "Uruguay", "away": "Spain", "date": "2026-06-26T20:00:00-04:00", "venue": "Estadio Akron", "city": "Guadalajara, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "H", "home": "Cape Verde", "away": "Saudi Arabia", "date": "2026-06-26T20:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "I", "home": "France", "away": "Senegal", "date": "2026-06-16T15:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "I", "home": "Iraq", "away": "Norway", "date": "2026-06-16T18:00:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "I", "home": "France", "away": "Iraq", "date": "2026-06-22T17:00:00-04:00", "venue": "Lincoln Financial Field", "city": "Philadelphia, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "I", "home": "Norway", "away": "Senegal", "date": "2026-06-22T20:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "I", "home": "Norway", "away": "France", "date": "2026-06-26T15:00:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "I", "home": "Senegal", "away": "Iraq", "date": "2026-06-26T15:00:00-04:00", "venue": "BMO Field", "city": "Toronto, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "J", "home": "Argentina", "away": "Algeria", "date": "2026-06-16T21:00:00-04:00", "venue": "Arrowhead Stadium", "city": "Kansas City, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "J", "home": "Austria", "away": "Jordan", "date": "2026-06-17T00:00:00-04:00", "venue": "Levi's Stadium", "city": "Santa Clara, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "J", "home": "Argentina", "away": "Austria", "date": "2026-06-22T13:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "J", "home": "Jordan", "away": "Algeria", "date": "2026-06-22T23:00:00-04:00", "venue": "Levi's Stadium", "city": "Santa Clara, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "J", "home": "Jordan", "away": "Argentina", "date": "2026-06-27T22:00:00-04:00", "venue": "Arrowhead Stadium", "city": "Kansas City, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "J", "home": "Algeria", "away": "Austria", "date": "2026-06-27T22:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "K", "home": "Portugal", "away": "DR Congo", "date": "2026-06-17T13:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "K", "home": "Uzbekistan", "away": "Colombia", "date": "2026-06-17T22:00:00-04:00", "venue": "Estadio Azteca", "city": "Mexico City, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "K", "home": "Portugal", "away": "Uzbekistan", "date": "2026-06-23T13:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "K", "home": "Colombia", "away": "DR Congo", "date": "2026-06-23T22:00:00-04:00", "venue": "Estadio Akron", "city": "Guadalajara, Mexico", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "K", "home": "Colombia", "away": "Portugal", "date": "2026-06-27T19:30:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "K", "home": "DR Congo", "away": "Uzbekistan", "date": "2026-06-27T19:30:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "L", "home": "England", "away": "Croatia", "date": "2026-06-17T16:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "L", "home": "Ghana", "away": "Panama", "date": "2026-06-17T19:00:00-04:00", "venue": "BMO Field", "city": "Toronto, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "L", "home": "England", "away": "Ghana", "date": "2026-06-23T16:00:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "L", "home": "Panama", "away": "Croatia", "date": "2026-06-23T19:00:00-04:00", "venue": "BMO Field", "city": "Toronto, Canada", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "L", "home": "Panama", "away": "England", "date": "2026-06-27T17:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}, {"group": "L", "home": "Croatia", "away": "Ghana", "date": "2026-06-27T17:00:00-04:00", "venue": "Lincoln Financial Field", "city": "Philadelphia, USA", "status": "Scheduled", "source": "Preloaded announced schedule"}];
+
+function formatSaudiDateTime(iso){
+  if(!iso) return {date:'Date pending',time:'Time pending',sort:9999999999999};
+  const d=new Date(iso);
+  if(isNaN(d.getTime())) return {date:'Date pending',time:'Time pending',sort:9999999999999};
+  return {
+    date:d.toLocaleDateString('en-GB',{timeZone:'Asia/Riyadh',weekday:'short',day:'2-digit',month:'short',year:'numeric'}),
+    time:d.toLocaleTimeString('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',hour12:false}),
+    sort:d.getTime()
+  };
+}
+
+function matchMeta(mid){
+  return state.results.fixtureMeta?.[mid] || {};
+}
+
+function matchMetaHtml(mid){
+  const meta=matchMeta(mid);
+  const dt=formatSaudiDateTime(meta.date);
+  const venue=meta.venue || 'Venue pending';
+  const city=meta.city || 'City pending';
+  return `<div class="match-meta"><b>KSA:</b> ${dt.date} · ${dt.time}<br><b>Location:</b> ${venue}${city && city!=='City pending' ? ' · '+city : ''}</div>`;
+}
+
+function findGroupMatchIdByTeams(home,away){
+  const h=normalizeName(home), a=normalizeName(away);
+  const found=allGroupMatches().find(m=>
+    (normalizeName(m.home)===h && normalizeName(m.away)===a) ||
+    (normalizeName(m.home)===a && normalizeName(m.away)===h)
+  );
+  return found?.id || '';
+}
+
+function loadStaticAnnouncedSchedule(force=false){
+  state.results??={};
+  state.results.fixtureMeta??={};
+  let loaded=0;
+  STATIC_GROUP_FIXTURE_META.forEach(f=>{
+    const mid=findGroupMatchIdByTeams(f.home,f.away);
+    if(mid && (force || !state.results.fixtureMeta[mid]?.date)){
+      state.results.fixtureMeta[mid]={
+        date:f.date,
+        venue:f.venue,
+        city:f.city,
+        status:f.status,
+        source:f.source
+      };
+      loaded++;
+    }
+  });
+  if(loaded) state.results.fixtureMetaLastRefresh='Preloaded announced schedule';
+  return loaded;
+}
+
+function applyFixtureMetaFromAPI(fixtures){
+  state.results.fixtureMeta??={};
+  let matched=0;
+  (fixtures||[]).forEach(f=>{
+    const home=normalizeName(f.teams?.home?.name || f.homeTeam?.name || '');
+    const away=normalizeName(f.teams?.away?.name || f.awayTeam?.name || '');
+    const mid=findGroupMatchIdByTeams(home,away);
+    if(mid){
+      state.results.fixtureMeta[mid]={
+        date:f.fixture?.date || f.utcDate || f.date || '',
+        venue:f.fixture?.venue?.name || f.venue || '',
+        city:f.fixture?.venue?.city || f.city || '',
+        status:f.fixture?.status?.short || f.status || '',
+        source:'API fixture'
+      };
+      matched++;
+    }
+  });
+  if(matched) state.results.fixtureMetaLastRefresh=new Date().toLocaleString();
+  return matched;
+}
+
+function renderScheduleFilters(){
+  if(!document.getElementById('scheduleTeamFilter')) return;
+  const curTeam=scheduleTeamFilter.value;
+  scheduleTeamFilter.innerHTML='<option value="">All Teams</option>'+TEAMS.map(t=>`<option value="${t}">${t}</option>`).join('');
+  if(curTeam) scheduleTeamFilter.value=curTeam;
+  const curGroup=scheduleGroupFilter.value;
+  scheduleGroupFilter.innerHTML='<option value="">All Groups</option>'+Object.keys(GROUPS).map(g=>`<option value="${g}">Group ${g}</option>`).join('');
+  if(curGroup) scheduleGroupFilter.value=curGroup;
+}
+
+function renderScheduleSaudi(){
+  if(!document.getElementById('scheduleSaudiPanel')) return;
+  loadStaticAnnouncedSchedule(false);
+  const teamFilter=scheduleTeamFilter?.value || '';
+  const groupFilter=scheduleGroupFilter?.value || '';
+  const matches=allGroupMatches().map(m=>{
+    const meta=matchMeta(m.id);
+    const dt=formatSaudiDateTime(meta.date);
+    return {...m,meta,dt};
+  }).filter(m=>(!teamFilter || m.home===teamFilter || m.away===teamFilter) && (!groupFilter || m.group===groupFilter))
+    .sort((a,b)=>a.dt.sort-b.dt.sort || a.group.localeCompare(b.group) || a.index-b.index);
+
+  const loaded=allGroupMatches().filter(m=>state.results.fixtureMeta?.[m.id]?.date).length;
+  if(document.getElementById('scheduleStatus')){
+    scheduleStatus.textContent=`Time zone: Asia/Riyadh (UTC+3)\nFixture dates loaded: ${loaded}/${allGroupMatches().length}\nSource: Preloaded announced schedule + optional API updates\nLast refresh: ${state.results.fixtureMetaLastRefresh || 'Preloaded'}`;
+  }
+
+  const buckets={};
+  matches.forEach(m=>{buckets[m.dt.date]??=[];buckets[m.dt.date].push(m);});
+  scheduleSaudiPanel.innerHTML=Object.entries(buckets).map(([date,items])=>`
+    <section class="schedule-day">
+      <h3>${date}</h3>
+      ${items.map(m=>`
+        <div class="schedule-match">
+          <div class="schedule-time"><b>${m.dt.time}</b><span>Saudi time</span></div>
+          <div class="schedule-teams">${flag(m.home)} ${m.home} <span class="versus">vs</span> ${flag(m.away)} ${m.away}<br><span class="small">Group ${m.group} · Match ${m.index+1}</span></div>
+          <div class="schedule-location"><b>${m.meta.venue || 'Venue pending'}</b><br>${m.meta.city || 'City pending'}<br><span>${m.meta.status || 'Scheduled'} · ${m.meta.source || 'Preloaded'}</span></div>
+        </div>`).join('')}
+    </section>`).join('');
+}
+
+function setScorePick(pid,mid,side,value){
+  state.picks[pid]??={groupRanks:{},scorePredictions:{},koScorePredictions:{},knockout:{R32:[],R16:[],QF:[],SF:[],Final:[]},bonus:{}};
+  state.picks[pid].scorePredictions??={};
+  state.picks[pid].scorePredictions[mid]??={home:'',away:''};
+  state.picks[pid].scorePredictions[mid][side]=value;
+  saveAll(false);
+}
+function renderScorePicks(){
+  const pid=activeScorePlayer?.value;
+  if(!pid){scorePickSheet.innerHTML='<p>Add a player first.</p>';return;}
+  state.picks[pid].scorePredictions??={};
+  scorePickSheet.innerHTML='';
+  Object.keys(GROUPS).forEach(g=>{
+    const matches=groupFixtures(g);
+    const rows=matches.map((m,i)=>{
+      const id=matchId(g,i);
+      const s=state.picks[pid].scorePredictions[id]||{};
+      return `<div class="score-match">
+        <div class="score-team-left">${flag(m[0])} ${m[0]}</div>
+        <input class="score-input" type="number" min="0" max="20" value="${s.home??''}" onchange="setScorePick('${pid}','${id}','home',this.value)">
+        <div class="score-vs">-</div>
+        <input class="score-input" type="number" min="0" max="20" value="${s.away??''}" onchange="setScorePick('${pid}','${id}','away',this.value)">
+        <div class="score-team-right">${flag(m[1])} ${m[1]}</div>
+      </div>${matchMetaHtml(id)}`;
+    }).join('');
+    scorePickSheet.innerHTML+=`<div class="score-round-card"><h3>Group ${g}</h3>${rows}</div>`;
+  });
+}
+function setOfficialScore(mid,side,value){
+  state.results.matchScores??={};
+  state.results.matchScores[mid]??={home:'',away:''};
+  state.results.matchScores[mid][side]=value;
+  saveAll(false);
+  scoreAll();
+}
+
+function setOfficialKOScore(round,index,side,value){
+  state.results.koScores??={};
+  const key=koMatchKey(round,index);
+  state.results.koScores[key]??={home:'',away:''};
+  state.results.koScores[key][side]=value;
+  saveAll(false);
+  scoreAll();
+}
+function getOfficialKOMatchTeams(round,index){
+  if(round==='R32'){
+    const winners=state.results.knockout?.R32 || [];
+    // actual R32 fixtures are not always available from the winner list, so display placeholders unless entered by user path.
+    return ['', winners[index] || ''];
+  }
+  const prev=previousRound(round);
+  const prevWinners=state.results.knockout?.[prev] || [];
+  return [prevWinners[index*2] || '', prevWinners[index*2+1] || ''];
+}
+function renderOfficialKOScores(){
+  if(!document.getElementById('officialKOScores'))return;
+  state.results.koScores??={};
+  officialKOScores.innerHTML='';
+  Object.entries(rounds).forEach(([r,n])=>{
+    let rows='';
+    for(let i=0;i<n;i++){
+      const key=koMatchKey(r,i);
+      const s=state.results.koScores[key]||{};
+      const teams=getOfficialKOMatchTeams(r,i);
+      rows+=`<div class="score-match">
+        <div class="score-team-left">${teams[0]||'Team A'}</div>
+        <input class="score-input" type="number" min="0" max="20" value="${s.home??''}" onchange="setOfficialKOScore('${r}',${i},'home',this.value)">
+        <div class="score-vs">-</div>
+        <input class="score-input" type="number" min="0" max="20" value="${s.away??''}" onchange="setOfficialKOScore('${r}',${i},'away',this.value)">
+        <div class="score-team-right">${teams[1]||'Team B'}</div>
+      </div>${koMetaHtml(r,i)}`;
+    }
+    officialKOScores.innerHTML+=`<div class="score-round-card"><h3>${roundName[r]}</h3>${rows}</div>`;
+  });
+  const tp=STATIC_THIRD_PLACE_META;
+  const tpd=formatSaudiDateTime(tp.date);
+  officialKOScores.innerHTML+=`<div class="score-round-card"><h3>Third-Place Match</h3>
+    <div class="match-meta"><b>Match ${tp.matchNo}</b> · ${tp.label}<br><b>KSA:</b> ${tpd.date} · ${tpd.time}<br><b>Location:</b> ${tp.venue}, ${tp.city}<br><span>${tp.source}</span></div>
+  </div>`;
+}
+
+function renderOfficialScores(){
+  if(!document.getElementById('officialScores'))return;
+  state.results.matchScores??={};
+  officialScores.innerHTML='';
+  Object.keys(GROUPS).forEach(g=>{
+    const matches=groupFixtures(g);
+    const rows=matches.map((m,i)=>{
+      const id=matchId(g,i);
+      const s=state.results.matchScores[id]||{};
+      return `<div class="score-match">
+        <div class="score-team-left">${flag(m[0])} ${m[0]}</div>
+        <input class="score-input" type="number" min="0" max="20" value="${s.home??''}" onchange="setOfficialScore('${id}','home',this.value)">
+        <div class="score-vs">-</div>
+        <input class="score-input" type="number" min="0" max="20" value="${s.away??''}" onchange="setOfficialScore('${id}','away',this.value)">
+        <div class="score-team-right">${flag(m[1])} ${m[1]}</div>
+      </div>${matchMetaHtml(id)}`;
+    }).join('');
+    officialScores.innerHTML+=`<div class="score-round-card"><h3>Group ${g}</h3>${rows}</div>`;
+  });
+}
+function scoreOutcome(h,a){
+  h=Number(h);a=Number(a);
+  if(h>a)return 'H';
+  if(h<a)return 'A';
+  return 'D';
+}
+function scorePredictionPoints(pred,actual){
+  if(!pred || !actual || pred.home==='' || pred.away==='' || actual.home==='' || actual.away==='') return {points:0,status:'pending',note:'Pending'};
+  const ph=Number(pred.home), pa=Number(pred.away), ah=Number(actual.home), aa=Number(actual.away);
+  if(ph===ah && pa===aa) return {points:5,status:'ok',note:'Exact score'};
+  if(scoreOutcome(ph,pa)===scoreOutcome(ah,aa)){
+    if((ph-pa)===(ah-aa)) return {points:3,status:'ok',note:'Correct result + goal difference'};
+    return {points:2,status:'ok',note:'Correct result'};
+  }
+  return {points:0,status:'miss',note:'Wrong result'};
+}
+
+const rounds={R32:16,R16:8,QF:4,SF:2,Final:1}, roundName={R32:'Round of 32',R16:'Round of 16',QF:'Quarterfinal',SF:'Semifinal',Final:'Champion'};
+
+// Bracket template:
+// The app uses each coworker's own group ranks to create the Round of 32.
+// Top 2 from every group qualify automatically. The best 8 third-place teams are approximated by the user's
+// third-place picks from Groups D, E, F, H, I, J, K, and L, matching the seed prediction structure used in this game.
+const THIRD_PLACE_GROUPS=['D','E','F','H','I','J','K','L'];
+const R32_TEMPLATE=[
+  ['A2','B2'], ['E1','D3'], ['F1','C2'], ['C1','F2'],
+  ['I1','H3'], ['E2','I2'], ['A1','I3'], ['L1','K3'],
+  ['D1','J3'], ['G1','E3'], ['K2','L2'], ['H1','J2'],
+  ['J1','H2'], ['D2','G2'], ['B1','F3'], ['K1','L3']
+];
+
+function cleanKOForPlayer(pid){
+  const k=state.picks[pid]?.knockout;
+  if(!k) return;
+  const r32Teams=getR32Teams(pid).flat().filter(Boolean);
+  k.R32=(k.R32||[]).map(t=>r32Teams.includes(t)?t:'');
+  ['R16','QF','SF','Final'].forEach(r=>{
+    const allowed=getAllowedForRound(pid,r);
+    k[r]=(k[r]||[]).map(t=>allowed.includes(t)?t:'');
+  });
+}
+
+function tokenToTeam(pid,token){
+  const m=String(token).match(/^([A-L])([123])$/);
+  if(!m) return '';
+  const group=m[1], rank=Number(m[2])-1;
+  return state.picks[pid]?.groupRanks?.[group]?.[rank] || '';
+}
+
+function getR32Teams(pid){
+  return R32_TEMPLATE.map(pair=>pair.map(tok=>tokenToTeam(pid,tok)));
+}
+
+function previousRound(round){
+  return {R16:'R32',QF:'R16',SF:'QF',Final:'SF'}[round];
+}
+
+function getAllowedForRound(pid,round){
+  if(round==='R32') return getR32Teams(pid).flat().filter(Boolean);
+  const prev=previousRound(round);
+  return (state.picks[pid]?.knockout?.[prev]||[]).filter(Boolean);
+}
+
+function optionsForMatch(pid,round,index){
+  if(round==='R32'){
+    const teams=getR32Teams(pid)[index] || [];
+    return opt(teams.filter(Boolean), state.picks[pid].knockout.R32[index]);
+  }
+  const prev=previousRound(round);
+  const prevWinners=state.picks[pid].knockout[prev] || [];
+  const a=prevWinners[index*2] || '';
+  const b=prevWinners[index*2+1] || '';
+  return opt([a,b].filter(Boolean), state.picks[pid].knockout[round][index]);
+}
+
+function matchupLabel(pid,round,index){
+  let teams;
+  if(round==='R32') teams=getR32Teams(pid)[index] || [];
+  else {
+    const prev=previousRound(round);
+    const prevWinners=state.picks[pid].knockout[prev] || [];
+    teams=[prevWinners[index*2] || '', prevWinners[index*2+1] || ''];
+  }
+  const a=teams[0] || 'Pending';
+  const b=teams[1] || 'Pending';
+  return `<div class="matchup"><b class="${teams[0]?'':'empty-slot'}">${a}</b><span>vs</span><b class="${teams[1]?'':'empty-slot'}">${b}</b></div>`;
+}
+
+
+function koMatchKey(round,index){return `${round}${index+1}`;}
+const STATIC_KNOCKOUT_META={"R321": {"round": "R32", "index": 0, "matchNo": 73, "date": "2026-06-28T15:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "label": "Runner-up A vs Runner-up B", "source": "Preloaded announced knockout schedule"}, "R322": {"round": "R32", "index": 1, "matchNo": 74, "date": "2026-06-29T16:30:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "label": "Winner E vs Best 3rd A/B/C/D/F", "source": "Preloaded announced knockout schedule"}, "R323": {"round": "R32", "index": 2, "matchNo": 75, "date": "2026-06-29T21:00:00-04:00", "venue": "Estadio BBVA", "city": "Monterrey, Mexico", "label": "Winner F vs Runner-up C", "source": "Preloaded announced knockout schedule"}, "R324": {"round": "R32", "index": 3, "matchNo": 76, "date": "2026-06-29T13:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "label": "Winner C vs Runner-up F", "source": "Preloaded announced knockout schedule"}, "R325": {"round": "R32", "index": 4, "matchNo": 77, "date": "2026-06-30T17:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "label": "Winner I vs Best 3rd C/D/F/G/H", "source": "Preloaded announced knockout schedule"}, "R326": {"round": "R32", "index": 5, "matchNo": 78, "date": "2026-06-30T13:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "label": "Runner-up E vs Runner-up I", "source": "Preloaded announced knockout schedule"}, "R327": {"round": "R32", "index": 6, "matchNo": 79, "date": "2026-06-30T21:00:00-04:00", "venue": "Estadio Azteca", "city": "Mexico City, Mexico", "label": "Winner A vs Best 3rd C/E/F/H/I", "source": "Preloaded announced knockout schedule"}, "R328": {"round": "R32", "index": 7, "matchNo": 80, "date": "2026-07-01T12:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "label": "Winner L vs Best 3rd E/H/I/J/K", "source": "Preloaded announced knockout schedule"}, "R329": {"round": "R32", "index": 8, "matchNo": 81, "date": "2026-07-01T20:00:00-04:00", "venue": "Levi's Stadium", "city": "Santa Clara, USA", "label": "Winner D vs Best 3rd B/E/F/I/J", "source": "Preloaded announced knockout schedule"}, "R3210": {"round": "R32", "index": 9, "matchNo": 82, "date": "2026-07-01T16:00:00-04:00", "venue": "Lumen Field", "city": "Seattle, USA", "label": "Winner G vs Best 3rd A/E/H/I/J", "source": "Preloaded announced knockout schedule"}, "R3211": {"round": "R32", "index": 10, "matchNo": 83, "date": "2026-07-02T19:00:00-04:00", "venue": "BMO Field", "city": "Toronto, Canada", "label": "Runner-up K vs Runner-up L", "source": "Preloaded announced knockout schedule"}, "R3212": {"round": "R32", "index": 11, "matchNo": 84, "date": "2026-07-02T15:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "label": "Winner H vs Runner-up J", "source": "Preloaded announced knockout schedule"}, "R3213": {"round": "R32", "index": 12, "matchNo": 85, "date": "2026-07-02T23:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "label": "Winner B vs Best 3rd E/F/G/I/J", "source": "Preloaded announced knockout schedule"}, "R3214": {"round": "R32", "index": 13, "matchNo": 86, "date": "2026-07-03T18:00:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "label": "Winner J vs Runner-up H", "source": "Preloaded announced knockout schedule"}, "R3215": {"round": "R32", "index": 14, "matchNo": 87, "date": "2026-07-03T21:30:00-04:00", "venue": "Arrowhead Stadium", "city": "Kansas City, USA", "label": "Winner K vs Best 3rd D/E/I/J/L", "source": "Preloaded announced knockout schedule"}, "R3216": {"round": "R32", "index": 15, "matchNo": 88, "date": "2026-07-03T14:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "label": "Runner-up D vs Runner-up G", "source": "Preloaded announced knockout schedule"}, "R161": {"round": "R16", "index": 0, "matchNo": 89, "date": "2026-07-04T17:00:00-04:00", "venue": "Lincoln Financial Field", "city": "Philadelphia, USA", "label": "Winner Match 74 vs Winner Match 77", "source": "Preloaded announced knockout schedule"}, "R162": {"round": "R16", "index": 1, "matchNo": 90, "date": "2026-07-04T13:00:00-04:00", "venue": "NRG Stadium", "city": "Houston, USA", "label": "Winner Match 73 vs Winner Match 75", "source": "Preloaded announced knockout schedule"}, "R163": {"round": "R16", "index": 2, "matchNo": 91, "date": "2026-07-05T16:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "label": "Winner Match 76 vs Winner Match 78", "source": "Preloaded announced knockout schedule"}, "R164": {"round": "R16", "index": 3, "matchNo": 92, "date": "2026-07-05T20:00:00-04:00", "venue": "Estadio Azteca", "city": "Mexico City, Mexico", "label": "Winner Match 79 vs Winner Match 80", "source": "Preloaded announced knockout schedule"}, "R165": {"round": "R16", "index": 4, "matchNo": 93, "date": "2026-07-06T15:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "label": "Winner Match 83 vs Winner Match 84", "source": "Preloaded announced knockout schedule"}, "R166": {"round": "R16", "index": 5, "matchNo": 94, "date": "2026-07-06T20:00:00-04:00", "venue": "Lumen Field", "city": "Seattle, USA", "label": "Winner Match 81 vs Winner Match 82", "source": "Preloaded announced knockout schedule"}, "R167": {"round": "R16", "index": 6, "matchNo": 95, "date": "2026-07-07T12:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "label": "Winner Match 86 vs Winner Match 88", "source": "Preloaded announced knockout schedule"}, "R168": {"round": "R16", "index": 7, "matchNo": 96, "date": "2026-07-07T16:00:00-04:00", "venue": "BC Place", "city": "Vancouver, Canada", "label": "Winner Match 85 vs Winner Match 87", "source": "Preloaded announced knockout schedule"}, "QF1": {"round": "QF", "index": 0, "matchNo": 97, "date": "2026-07-09T16:00:00-04:00", "venue": "Gillette Stadium", "city": "Foxborough, USA", "label": "Winner Match 89 vs Winner Match 90", "source": "Preloaded announced knockout schedule"}, "QF2": {"round": "QF", "index": 1, "matchNo": 98, "date": "2026-07-10T15:00:00-04:00", "venue": "SoFi Stadium", "city": "Inglewood, USA", "label": "Winner Match 93 vs Winner Match 94", "source": "Preloaded announced knockout schedule"}, "QF3": {"round": "QF", "index": 2, "matchNo": 99, "date": "2026-07-11T17:00:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "label": "Winner Match 91 vs Winner Match 92", "source": "Preloaded announced knockout schedule"}, "QF4": {"round": "QF", "index": 3, "matchNo": 100, "date": "2026-07-11T21:00:00-04:00", "venue": "Arrowhead Stadium", "city": "Kansas City, USA", "label": "Winner Match 95 vs Winner Match 96", "source": "Preloaded announced knockout schedule"}, "SF1": {"round": "SF", "index": 0, "matchNo": 101, "date": "2026-07-14T15:00:00-04:00", "venue": "AT&T Stadium", "city": "Arlington, USA", "label": "Winner Match 97 vs Winner Match 98", "source": "Preloaded announced knockout schedule"}, "SF2": {"round": "SF", "index": 1, "matchNo": 102, "date": "2026-07-15T15:00:00-04:00", "venue": "Mercedes-Benz Stadium", "city": "Atlanta, USA", "label": "Winner Match 99 vs Winner Match 100", "source": "Preloaded announced knockout schedule"}, "Final1": {"round": "Final", "index": 0, "matchNo": 104, "date": "2026-07-19T15:00:00-04:00", "venue": "MetLife Stadium", "city": "East Rutherford, USA", "label": "Winner Match 101 vs Winner Match 102", "source": "Preloaded announced knockout schedule"}};
+const STATIC_THIRD_PLACE_META={"matchNo": 103, "date": "2026-07-18T17:00:00-04:00", "venue": "Hard Rock Stadium", "city": "Miami Gardens, USA", "label": "Loser Match 101 vs Loser Match 102", "source": "Preloaded announced knockout schedule"};
+function koMeta(round,index){
+  return STATIC_KNOCKOUT_META[koMatchKey(round,index)] || {};
+}
+function koMetaHtml(round,index){
+  const meta=koMeta(round,index);
+  if(!meta.date) return '';
+  const dt=formatSaudiDateTime(meta.date);
+  return `<div class="match-meta">
+    <b>Match ${meta.matchNo}</b> · ${meta.label}<br>
+    <b>KSA:</b> ${dt.date} · ${dt.time}<br>
+    <b>Location:</b> ${meta.venue}, ${meta.city}<br>
+    <span>${meta.source}</span>
+  </div>`;
+}
+
+function getKOMatchTeams(pid,round,index){
+  if(round==='R32') return getR32Teams(pid)[index] || [];
+  const prev=previousRound(round);
+  const prevWinners=state.picks[pid].knockout[prev] || [];
+  return [prevWinners[index*2] || '', prevWinners[index*2+1] || ''];
+}
+function setKOScorePick(pid,round,index,side,value){
+  state.picks[pid].koScorePredictions??={};
+  const key=koMatchKey(round,index);
+  state.picks[pid].koScorePredictions[key]??={home:'',away:''};
+  state.picks[pid].koScorePredictions[key][side]=value;
+  saveAll(false);
+}
+function koScoreInputs(pid,round,index,disabled){
+  state.picks[pid].koScorePredictions??={};
+  const key=koMatchKey(round,index);
+  const s=state.picks[pid].koScorePredictions[key] || {};
+  const teams=getKOMatchTeams(pid,round,index);
+  if(disabled || !teams[0] || !teams[1]) return `<p class="small">Complete previous picks to enter score.</p>`;
+  return `<div class="ko-score-box">
+    <div class="ko-score-teams">
+      <div class="ko-score-team left">${teams[0]}</div>
+      <div class="ko-score-vs">vs</div>
+      <div class="ko-score-team right">${teams[1]}</div>
+    </div>
+    <div class="ko-score-inputs">
+      <input class="score-input" type="number" min="0" max="20" value="${s.home??''}" onchange="setKOScorePick('${pid}','${round}',${index},'home',this.value)">
+      <div class="score-vs">-</div>
+      <input class="score-input" type="number" min="0" max="20" value="${s.away??''}" onchange="setKOScorePick('${pid}','${round}',${index},'away',this.value)">
+    </div>
+  </div>`;
+}
+
+function setKO(pid,r,i,v){
+  state.picks[pid].knockout[r][i]=v;
+  // Clear dependent later-round picks that may no longer be valid.
+  const order=['R32','R16','QF','SF','Final'];
+  const idx=order.indexOf(r);
+  for(let x=idx+1;x<order.length;x++){
+    const round=order[x];
+    const allowed=getAllowedForRound(pid,round);
+    state.picks[pid].knockout[round]=(state.picks[pid].knockout[round]||[]).map(t=>allowed.includes(t)?t:'');
+    for(let y=0;y<(rounds[round]||0);y++){ delete (state.picks[pid].koScorePredictions||{})[koMatchKey(round,y)]; }
+  }
+  saveAll(false);
+  renderKO();
+}
+
+function renderKO(){
+  let pid=activeKO.value;
+  if(!pid){koSheet.innerHTML='Add a player first.';return}
+  cleanKOForPlayer(pid);
+  let k=state.picks[pid].knockout;
+  const r32=getR32Teams(pid);
+  const missing=r32.flat().filter(Boolean).length<32;
+  koSheet.innerHTML='';
+  koSheet.innerHTML += `<div class="ko-note" style="grid-column:1/-1">
+    Knockout picks are now built from this coworker's group predictions.
+    Complete all group rankings first. Round of 32 teams come from the user's top 2 in each group plus selected third-place picks.
+    Later rounds only show teams that the coworker advanced from the previous round.
+  </div>`;
+  Object.entries(rounds).forEach(([r,n])=>{
+    for(let i=0;i<n;i++){
+      const disabled = (r==='R32' ? (r32[i]||[]).filter(Boolean).length<2 : optionsForMatch(pid,r,i).indexOf('<option')===-1);
+      koSheet.innerHTML+=`<div class="match">
+        <h3>${roundName[r]} ${n>1?i+1:''}</h3>
+        ${matchupLabel(pid,r,i)}
+        ${koMetaHtml(r,i)}
+        <select ${disabled?'disabled':''} onchange="setKO('${pid}','${r}',${i},this.value)">
+          ${optionsForMatch(pid,r,i)}
+        </select>
+        ${koScoreInputs(pid,r,i,disabled)}
+      </div>`;
+    }
+  });
+}function setBonus(pid,k,v){state.picks[pid].bonus[k]=v;saveAll(false)}
+function renderBonus(){let pid=activeBonus.value;if(!pid){bonusSheet.innerHTML='Add player first.';return}let b=state.picks[pid].bonus||{}, fields=[['champion','Champion','select'],['runnerUp','Runner-up','select'],['darkHorse','Dark Horse','select'],['biggestFlop','Biggest Flop','select'],['goldenBootCountry','Golden Boot Country','select'],['chaosUpset','Craziest Upset','text'],['trashTalk','Trash Talk Line','text']];bonusSheet.innerHTML=fields.map(([k,l,type])=>`<div><label>${l}</label>${type==='select'?`<select onchange="setBonus('${pid}','${k}',this.value)">${anyOpt(b[k])}</select>`:`<input value="${b[k]||''}" oninput="setBonus('${pid}','${k}',this.value)">`}</div>`).join('')}
+function setOfficial(g,i,v){
+  state.results.groupRanks[g]??=[];
+  if(v){
+    state.results.groupRanks[g]=state.results.groupRanks[g].map((team,idx)=>idx!==i && team===v ? '' : team);
+  }
+  state.results.groupRanks[g][i]=v;
+  saveAll(false);
+  renderOfficial();
+  scoreAll();
+}
+function renderOfficial(){official.innerHTML='';Object.keys(GROUPS).forEach(g=>{let saved=state.results.groupRanks[g]||[];official.innerHTML+=`<div class="card"><div class="group-head"><h3>Group ${g}</h3><span class="small">Official</span></div><div class="inner"><table><tbody>${[0,1,2,3].map(i=>`<tr><th>${i+1}</th><td><select onchange="setOfficial('${g}',${i},this.value)">${officialGroupOptions(g,saved,i)}</select></td></tr>`).join('')}</tbody></table></div></div>`})}
+function applySeed(){state.results=JSON.parse(JSON.stringify(seed));saveAll();renderOfficial();scoreAll()}
+function scoreDetailed(pid){
+  let p=state.picks[pid]||{}, gp=0, kp=0, bp=0;
+  let groupDetails=[], knockoutDetails=[], missing=[];
+  Object.keys(GROUPS).forEach(g=>{
+    let pred=p.groupRanks?.[g]||[], act=state.results.groupRanks?.[g]||[];
+    let groupScore=0;
+    let complete=pred.filter(Boolean).length===4;
+    if(!complete) missing.push(`Group ${g} rankings incomplete`);
+    let rows=[];
+    for(let i=0;i<4;i++){
+      const t=pred[i]||'';
+      const actualAtRank=act[i]||'';
+      let pts=0, status='pending', note='Result pending';
+      if(t && act.length){
+        if(actualAtRank===t){ pts+=3; status='ok'; note='Exact rank'; }
+        if(i<3&&act.slice(0,3).includes(t)){
+          pts+=2;
+          if(status!=='ok'){ status='ok'; note='Qualified, wrong rank'; }
+          else note='Exact rank + qualified';
+        }
+        if(pts===0){ status='miss'; note='No points'; }
+      } else if(!t) {
+        status='pending'; note='No prediction';
+      }
+      groupScore+=pts;
+      rows.push({rank:i+1,predicted:t,actual:actualAtRank,points:pts,status,note});
+    }
+    gp+=groupScore;
+    groupDetails.push({group:g,score:groupScore,prediction:pred,actual:act,complete,rows});
+  });
+
+  let scorePts=0, scoreDetails=[];
+  const predScores=p.scorePredictions||{};
+  const actualScores=state.results.matchScores||{};
+  allGroupMatches().forEach(m=>{
+    const pred=predScores[m.id]||{};
+    const actual=actualScores[m.id]||{};
+    const calc=scorePredictionPoints(pred,actual);
+    scorePts+=calc.points;
+    if((pred.home===''||pred.home===undefined) || (pred.away===''||pred.away===undefined)) missing.push(`Score pick missing: Group ${m.group} ${m.home} vs ${m.away}`);
+    scoreDetails.push({match:m,pred,actual,...calc});
+  });
+
+  let koScorePts=0, koScoreDetails=[];
+  const koPredScores=p.koScorePredictions||{};
+  const koActualScores=state.results.koScores||{};
+  Object.keys(rounds).forEach(r=>{
+    for(let i=0;i<rounds[r];i++){
+      const key=koMatchKey(r,i);
+      const teams=getKOMatchTeams(pid,r,i);
+      const pred=koPredScores[key]||{};
+      const actual=koActualScores[key]||{};
+      const calc=scorePredictionPoints(pred,actual);
+      // Only require score prediction when matchup teams exist.
+      if(teams[0]&&teams[1]&&((pred.home===''||pred.home===undefined)||(pred.away===''||pred.away===undefined))) missing.push(`Knockout score missing: ${roundName[r]} ${i+1}`);
+      koScorePts+=calc.points;
+      koScoreDetails.push({round:r,label:roundName[r],slot:i+1,teams,pred,actual,...calc});
+    }
+  });
+
+  let roundPts={R32:5,R16:8,QF:12,SF:18,Final:30};
+  Object.keys(roundPts).forEach(r=>{
+    let picks=p.knockout?.[r]||[];
+    let actual=state.results.knockout?.[r]||[];
+    let roundScore=0;
+    let expected=rounds?.[r]||picks.length;
+    if(picks.filter(Boolean).length<expected) missing.push(`${roundName[r]} picks incomplete`);
+    let rows=[];
+    for(let i=0;i<expected;i++){
+      const t=picks[i]||'';
+      let pts=0, status='pending', note='Result pending';
+      if(t && actual.length){
+        if(actual.includes(t)){ pts=roundPts[r]; status='ok'; note='Correct advancement'; }
+        else { status='miss'; note='Did not advance'; }
+      } else if(!t) {
+        status='pending'; note='No prediction';
+      }
+      roundScore+=pts;
+      rows.push({slot:i+1,predicted:t,actual:actual[i]||'',points:pts,status,note});
+    }
+    kp+=roundScore;
+    knockoutDetails.push({round:r,label:roundName[r],score:roundScore,pointsEach:roundPts[r],picks:picks.filter(Boolean),actual,rows});
+  });
+
+  if(p.bonus?.champion&&state.results.knockout?.Final?.[0]===p.bonus.champion)bp+=15;
+  const bonusDetails=p.bonus||{};
+  return {gp,sp:scorePts,kosp:koScorePts,kp,bp,total:gp+scorePts+koScorePts+kp+bp,groupDetails,scoreDetails,koScoreDetails,knockoutDetails,bonusDetails,missing};
+}
+
+function score(pid){
+  const s=scoreDetailed(pid);
+  return {gp:s.gp,sp:s.sp,kosp:s.kosp,kp:s.kp,bp:s.bp,total:s.total};
+}
+
+function teamMini(t){
+  return t ? `<span class="team-mini">${flag(t)} ${t}</span>` : `<span class="small">—</span>`;
+}
+
+function statusMark(status){
+  if(status==='ok') return '<span class="ok">✓</span>';
+  if(status==='miss') return '<span class="miss">✕</span>';
+  return '<span class="pending">…</span>';
+}
+
+function groupComparisonTable(g){
+  const rows=(g.rows||[]).map(r=>`
+    <tr>
+      <td>${r.rank}</td>
+      <td>${r.predicted?teamMini(r.predicted):'<span class="small">No pick</span>'}</td>
+      <td>${r.actual?teamMini(r.actual):'<span class="small">Pending</span>'}</td>
+      <td>${statusMark(r.status)} <span class="result-chip">${r.note}</span></td>
+      <td><b>${r.points}</b></td>
+    </tr>
+  `).join('');
+  return `<table class="compare-table">
+    <thead><tr><th>Rank</th><th>Prediction</th><th>Actual Result</th><th>Status</th><th>Pts</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+function knockoutComparisonTable(r){
+  const rows=(r.rows||[]).map(row=>`
+    <tr>
+      <td>${row.slot}</td>
+      <td>${row.predicted?teamMini(row.predicted):'<span class="small">No pick</span>'}</td>
+      <td>${row.actual?teamMini(row.actual):'<span class="small">Pending / not entered</span>'}</td>
+      <td>${statusMark(row.status)} <span class="result-chip">${row.note}</span></td>
+      <td><b>${row.points}</b></td>
+    </tr>
+  `).join('');
+  return `<table class="compare-table">
+    <thead><tr><th>Slot</th><th>Prediction</th><th>Actual Winners Entered</th><th>Status</th><th>Pts</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+
+function scoreComparisonTable(detail){
+  const rows=(detail.scoreDetails||[]).map(x=>{
+    const p=(x.pred?.home!==undefined && x.pred?.home!=='' && x.pred?.away!==undefined && x.pred?.away!=='') ? `${x.pred.home}-${x.pred.away}` : 'No pick';
+    const a=(x.actual?.home!==undefined && x.actual?.home!=='' && x.actual?.away!==undefined && x.actual?.away!=='') ? `${x.actual.home}-${x.actual.away}` : 'Pending';
+    return `<tr>
+      <td>Group ${x.match.group}</td>
+      <td>${teamMini(x.match.home)} vs ${teamMini(x.match.away)}</td>
+      <td><b>${p}</b></td>
+      <td><b>${a}</b></td>
+      <td>${statusMark(x.status)} <span class="result-chip">${x.note}</span></td>
+      <td><b>${x.points}</b></td>
+    </tr>`;
+  }).join('');
+  return `<table class="compare-table">
+    <thead><tr><th>Group</th><th>Match</th><th>Prediction</th><th>Actual</th><th>Status</th><th>Pts</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
+
+
+function koScoreComparisonTable(detail){
+  const rows=(detail.koScoreDetails||[]).filter(x=>x.teams?.[0]||x.teams?.[1]||x.pred?.home!==undefined||x.actual?.home!==undefined).map(x=>{
+    const p=(x.pred?.home!==undefined && x.pred?.home!=='' && x.pred?.away!==undefined && x.pred?.away!=='') ? `${x.pred.home}-${x.pred.away}` : 'No pick';
+    const a=(x.actual?.home!==undefined && x.actual?.home!=='' && x.actual?.away!==undefined && x.actual?.away!=='') ? `${x.actual.home}-${x.actual.away}` : 'Pending';
+    return `<tr>
+      <td>${x.label} ${x.slot}</td>
+      <td>${x.teams?.[0]||'Team A'} vs ${x.teams?.[1]||'Team B'}</td>
+      <td><b>${p}</b></td>
+      <td><b>${a}</b></td>
+      <td>${statusMark(x.status)} <span class="result-chip">${x.note}</span></td>
+      <td><b>${x.points}</b></td>
+    </tr>`;
+  }).join('');
+  return `<table class="compare-table">
+    <thead><tr><th>Round</th><th>Match</th><th>Prediction</th><th>Actual</th><th>Status</th><th>Pts</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="6">No knockout score predictions yet.</td></tr>'}</tbody>
+  </table>`;
+}
+
+function renderUserSummary(player, detail){
+  const champion=detail.bonusDetails?.champion || detail.knockoutDetails.find(x=>x.round==='Final')?.picks?.[0] || '';
+  const runnerUp=detail.bonusDetails?.runnerUp || '';
+  const darkHorse=detail.bonusDetails?.darkHorse || '';
+
+  const groupHtml=detail.groupDetails.map(g=>{
+    return `<li><b>Group ${g.group}</b> <span class="score-pill">${g.score} pts</span>${groupComparisonTable(g)}</li>`;
+  }).join('');
+
+  const knockoutHtml=detail.knockoutDetails.map(r=>{
+    return `<li><b>${r.label}</b> <span class="score-pill">${r.score} pts</span>${knockoutComparisonTable(r)}</li>`;
+  }).join('');
+
+  const bonusHtml=Object.entries(detail.bonusDetails||{}).length
+    ? Object.entries(detail.bonusDetails).map(([k,v])=>`<li><b>${k}</b>: ${v||'—'}</li>`).join('')
+    : '<li>No bonus picks yet</li>';
+
+  const missingHtml=detail.missing.length
+    ? detail.missing.map(m=>`<li>${m}</li>`).join('')
+    : '<li>All major prediction fields are complete.</li>';
+
+  return `<div class="user-summary">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>Headline Picks</h4>
+        <p><b>Champion:</b> ${champion?teamMini(champion):'—'}</p>
+        <p><b>Runner-up:</b> ${runnerUp?teamMini(runnerUp):'—'}</p>
+        <p><b>Dark horse:</b> ${darkHorse?teamMini(darkHorse):'—'}</p>
+        <p><b>Favorite team:</b> ${teamMini(player.fav)}</p>
+      </div>
+      <div class="summary-card">
+        <h4>Score Breakdown</h4>
+        <p><b>Group ranking score:</b> ${detail.gp}</p>
+        <p><b>Group score prediction score:</b> ${detail.sp}</p><p><b>Knockout score prediction score:</b> ${detail.kosp}</p>
+        <p><b>Knockout score:</b> ${detail.kp}</p>
+        <p><b>Bonus score:</b> ${detail.bp}</p>
+        <p><b>Total:</b> ${detail.total}</p>
+      </div>
+      <div class="summary-card">
+        <h4>Completion Check</h4>
+        <ul class="summary-list">${missingHtml}</ul>
+      </div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card" style="grid-column:1/-1">
+        <h4>Group Predictions vs Actual Results</h4>
+        <ul class="summary-list">${groupHtml}</ul>
+      </div>
+      <div class="summary-card" style="grid-column:1/-1">
+        <h4>Score Predictions vs Actual Scores</h4>
+        ${scoreComparisonTable(detail)}
+      </div>
+      <div class="summary-card" style="grid-column:1/-1">
+        <h4>Knockout Score Predictions vs Actual Scores</h4>
+        ${koScoreComparisonTable(detail)}
+      </div>
+      <div class="summary-card" style="grid-column:1/-1">
+        <h4>Knockout Predictions vs Actual Winners</h4>
+        <ul class="summary-list">${knockoutHtml}</ul>
+      </div>
+      <div class="summary-card">
+        <h4>Bonus Picks</h4>
+        <ul class="summary-list">${bonusHtml}</ul>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleSummary(id){
+  const row=document.getElementById('detail-'+id);
+  if(!row)return;
+  row.style.display=row.style.display==='none'?'table-row':'none';
+}
+
+function scoreAll(){
+  let rows=state.players.map(p=>({p,detail:scoreDetailed(p.id)})).sort((a,b)=>b.detail.total-a.detail.total);
+  board.innerHTML=rows.length?rows.map((r,i)=>`
+    <tr>
+      <td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td>
+      <td><b>${r.p.name}</b><br><span class="small">${r.p.nick}</span></td>
+      <td>${r.p.dept}</td>
+      <td>${flag(r.p.fav)} ${r.p.fav}</td>
+      <td>${r.detail.gp}</td>
+      <td>${r.detail.sp}</td>
+      <td>${r.detail.kosp}</td>
+      <td>${r.detail.kp}</td>
+      <td>${r.detail.bp}</td>
+      <td><b>${r.detail.total}</b></td>
+      <td><button class="detail-toggle" onclick="toggleSummary('${r.p.id}')">Details</button></td>
+    </tr>
+    <tr id="detail-${r.p.id}" class="details-row" style="display:none">
+      <td colspan="11">${renderUserSummary(r.p,r.detail)}</td>
+    </tr>
+  `).join(''):'<tr><td colspan="11">Add players first.</td></tr>';
+}
+function saveApiSettings(){state.api={provider:apiProvider.value,key:apiKey.value,league:apiLeague.value,season:apiSeason.value,customUrl:customUrl.value,refreshMins:refreshMins.value};saveAll(true)}
+function log(m){apiLog.textContent='['+new Date().toLocaleString()+'] '+m+'\n\n'+apiLog.textContent}
+function normalizeName(n){const map={'United States':'USA','United States of America':'USA','Bosnia-Herzegovina':'Bosnia and Herzegovina','Bosnia & Herzegovina':'Bosnia and Herzegovina','Côte d’Ivoire':'Ivory Coast','Cote d\'Ivoire':'Ivory Coast','Turkey':'Türkiye','Congo DR':'DR Congo','Korea Republic':'South Korea','Czech Republic':'Czechia'};return map[n]||n}
+async function refreshFromAPI(){saveApiSettings();try{let payload;if(apiProvider.value==='custom'){if(!customUrl.value)throw new Error('Custom URL is empty.');payload=await fetch(customUrl.value).then(r=>r.json())}else{if(!apiKey.value)throw new Error('Paste your API-FOOTBALL / API-SPORTS key first.');let headers={'x-apisports-key':apiKey.value},base='https://v3.football.api-sports.io';let standings=await fetch(`${base}/standings?league=${apiLeague.value}&season=${apiSeason.value}`,{headers}).then(r=>r.json());let fixtures=await fetch(`${base}/fixtures?league=${apiLeague.value}&season=${apiSeason.value}`,{headers}).then(r=>r.json());payload={standings,fixtures}}applyApiPayload(payload);renderScheduleSaudi();renderScorePicks();renderOfficialScores();log('Refresh completed. If no matches are finished yet, the app will confirm connection but will not update scoring.')}catch(e){log('Refresh failed: '+e.message+'\nIf blocked by CORS, use Custom JSON URL through a small proxy.');alert('Refresh failed: '+e.message)}}
+function applyApiPayload(payload){let changed=false,s=payload.standings?.response?.[0]?.league?.standings||payload.response?.[0]?.league?.standings;if(Array.isArray(s))s.forEach(rows=>{let names=rows.map(r=>normalizeName(r.team?.name||r.teamName||'')).filter(n=>TEAMS.includes(n));if(names.length>=2){let g=Object.keys(GROUPS).find(key=>names.some(n=>GROUPS[key].includes(n)));if(g){state.results.groupRanks[g]=names.concat(GROUPS[g].filter(t=>!names.includes(t))).slice(0,4);changed=true}}});let fixtures=payload.fixtures?.response||payload.matches||[];if(Array.isArray(fixtures)&&fixtures.length){const fixtureMetaMatched=applyFixtureMetaFromAPI(fixtures);if(fixtureMetaMatched){changed=true;}let fin=[];fixtures.forEach(m=>{let home=normalizeName(m.teams?.home?.name||m.homeTeam?.name||''),away=normalizeName(m.teams?.away?.name||m.awayTeam?.name||''),sh=String(m.fixture?.status?.short||m.status||'').toUpperCase(),hg=m.goals?.home??m.score?.fullTime?.home,ag=m.goals?.away??m.score?.fullTime?.away;if(TEAMS.includes(home)&&TEAMS.includes(away)&&['FT','AET','PEN','FINISHED'].includes(sh))fin.push({home,away,hg:Number(hg),ag:Number(ag)})});if(fin.length){computeTables(fin);applyFinishedScores(fin);changed=true}}saveAll(false);renderOfficial();scoreAll();if(!changed){
+    const fixtureCount=(payload.fixtures?.response||payload.matches||[]).length || 0;
+    const standingsGroups=(payload.standings?.response?.[0]?.league?.standings||payload.response?.[0]?.league?.standings||[]).length || 0;
+    log(`API connected successfully. Fixtures returned: ${fixtureCount}. Standings groups returned: ${standingsGroups}. No completed matches/scoreable standings are available yet, so the leaderboard was not updated. This is normal before group matches are played.`);
+  }}
+function applyFinishedScores(matches){
+  state.results.matchScores??={};
+  allGroupMatches().forEach(m=>{
+    const found=matches.find(x=>(x.home===m.home&&x.away===m.away)||(x.home===m.away&&x.away===m.home));
+    if(found){
+      if(found.home===m.home){
+        state.results.matchScores[m.id]={home:String(found.hg),away:String(found.ag)};
+      } else {
+        state.results.matchScores[m.id]={home:String(found.ag),away:String(found.hg)};
+      }
+    }
+  });
+}
+function computeTables(matches){Object.entries(GROUPS).forEach(([g,arr])=>{let table=Object.fromEntries(arr.map(t=>[t,{team:t,pts:0,gf:0,ga:0,gd:0}]));matches.filter(m=>arr.includes(m.home)&&arr.includes(m.away)).forEach(m=>{table[m.home].gf+=m.hg;table[m.home].ga+=m.ag;table[m.away].gf+=m.ag;table[m.away].ga+=m.hg;if(m.hg>m.ag)table[m.home].pts+=3;else if(m.hg<m.ag)table[m.away].pts+=3;else{table[m.home].pts++;table[m.away].pts++}});Object.values(table).forEach(r=>r.gd=r.gf-r.ga);state.results.groupRanks[g]=Object.values(table).sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.team.localeCompare(b.team)).map(r=>r.team)})}
+function startAutoRefresh(){stopAutoRefresh();let mins=Number(refreshMins.value||0);if(!mins)return alert('Choose an interval.');refreshTimer=setInterval(refreshFromAPI,mins*60000);log('Auto refresh started every '+mins+' minutes.')}
+function stopAutoRefresh(){if(refreshTimer)clearInterval(refreshTimer);refreshTimer=null;log('Auto refresh stopped.')}
+function exportData(){saveAll(false);let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='office-world-cup-predictor-data.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);saveAll(false);renderAll();alert('Imported.')}catch{alert('Could not import JSON.')}};r.readAsText(f)}
+function resetGame(){if(!confirm('Reset this browser game?'))return;localStorage.removeItem('officeWorldCupTemplateV2');location.reload()}
+function saveAll(show=false){state.meta={officeName:officeName.value,prize:prize.value,mode:mode.value};localStorage.setItem('officeWorldCupTemplateV2',JSON.stringify(state));if(show)log('Saved locally.')}
+function loadAll(){try{let raw=localStorage.getItem('officeWorldCupTemplateV2');if(raw)state=JSON.parse(raw)}catch(e){};state.players??=[];state.picks??={};state.results??={groupRanks:{},knockout:{R32:[],R16:[],QF:[],SF:[],Final:[]}};state.results.groupRanks??={};state.results.knockout??={R32:[],R16:[],QF:[],SF:[],Final:[]};state.results.matchScores??={};state.results.koScores??={};state.results.fixtureMeta??={};loadStaticAnnouncedSchedule(false);Object.values(state.picks||{}).forEach(p=>{p.scorePredictions??={};p.koScorePredictions??={};});state.api??={};state.teamInfo??={};officeName.value=state.meta?.officeName||'';prize.value=state.meta?.prize||'';mode.value=state.meta?.mode||'Classic Points';apiProvider.value=state.api.provider||'apisports';apiKey.value=state.api.key||'';apiLeague.value=state.api.league||'1';apiSeason.value=state.api.season||'2026';customUrl.value=state.api.customUrl||'';refreshMins.value=state.api.refreshMins||'0'}
+function renderAll(){loadStaticAnnouncedSchedule(false);renderGroups();renderTeamInfoSelect();renderTeamInfo();renderScheduleFilters();renderScheduleSaudi();renderSelects();renderPlayers();renderPickSheet();renderScorePicks();renderKO();renderBonus();renderOfficial();renderOfficialScores();renderOfficialKOScores();scoreAll()}
+loadAll();renderAll();
+</script></body></html>

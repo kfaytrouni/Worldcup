@@ -1,0 +1,91 @@
+﻿Record Type,Field,Group,Rank,Round,Slot,Pick,Instructions
+PROFILE,Name,,,,,,Required. Coworker's full name
+PROFILE,Nickname,,,,,,Optional. Example: The Oracle
+PROFILE,Department,,,,,,Optional. Example: Operations
+PROFILE,Favorite Team,,,,,,Choose exactly one valid team name from the Teams tab/list
+GROUP,,A,1,,,,"Pick rank 1 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"
+GROUP,,A,2,,,,"Pick rank 2 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"
+GROUP,,A,3,,,,"Pick rank 3 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"
+GROUP,,A,4,,,,"Pick rank 4 for Group A. Valid teams: Mexico, South Africa, South Korea, Czechia"
+GROUP,,B,1,,,,"Pick rank 1 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"
+GROUP,,B,2,,,,"Pick rank 2 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"
+GROUP,,B,3,,,,"Pick rank 3 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"
+GROUP,,B,4,,,,"Pick rank 4 for Group B. Valid teams: Canada, Bosnia and Herzegovina, Qatar, Switzerland"
+GROUP,,C,1,,,,"Pick rank 1 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"
+GROUP,,C,2,,,,"Pick rank 2 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"
+GROUP,,C,3,,,,"Pick rank 3 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"
+GROUP,,C,4,,,,"Pick rank 4 for Group C. Valid teams: Brazil, Morocco, Haiti, Scotland"
+GROUP,,D,1,,,,"Pick rank 1 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"
+GROUP,,D,2,,,,"Pick rank 2 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"
+GROUP,,D,3,,,,"Pick rank 3 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"
+GROUP,,D,4,,,,"Pick rank 4 for Group D. Valid teams: USA, Paraguay, Australia, Türkiye"
+GROUP,,E,1,,,,"Pick rank 1 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"
+GROUP,,E,2,,,,"Pick rank 2 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"
+GROUP,,E,3,,,,"Pick rank 3 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"
+GROUP,,E,4,,,,"Pick rank 4 for Group E. Valid teams: Germany, Curaçao, Ivory Coast, Ecuador"
+GROUP,,F,1,,,,"Pick rank 1 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"
+GROUP,,F,2,,,,"Pick rank 2 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"
+GROUP,,F,3,,,,"Pick rank 3 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"
+GROUP,,F,4,,,,"Pick rank 4 for Group F. Valid teams: Netherlands, Japan, Sweden, Tunisia"
+GROUP,,G,1,,,,"Pick rank 1 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"
+GROUP,,G,2,,,,"Pick rank 2 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"
+GROUP,,G,3,,,,"Pick rank 3 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"
+GROUP,,G,4,,,,"Pick rank 4 for Group G. Valid teams: Belgium, Egypt, Iran, New Zealand"
+GROUP,,H,1,,,,"Pick rank 1 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"
+GROUP,,H,2,,,,"Pick rank 2 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"
+GROUP,,H,3,,,,"Pick rank 3 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"
+GROUP,,H,4,,,,"Pick rank 4 for Group H. Valid teams: Spain, Cape Verde, Saudi Arabia, Uruguay"
+GROUP,,I,1,,,,"Pick rank 1 for Group I. Valid teams: France, Senegal, Iraq, Norway"
+GROUP,,I,2,,,,"Pick rank 2 for Group I. Valid teams: France, Senegal, Iraq, Norway"
+GROUP,,I,3,,,,"Pick rank 3 for Group I. Valid teams: France, Senegal, Iraq, Norway"
+GROUP,,I,4,,,,"Pick rank 4 for Group I. Valid teams: France, Senegal, Iraq, Norway"
+GROUP,,J,1,,,,"Pick rank 1 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"
+GROUP,,J,2,,,,"Pick rank 2 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"
+GROUP,,J,3,,,,"Pick rank 3 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"
+GROUP,,J,4,,,,"Pick rank 4 for Group J. Valid teams: Argentina, Algeria, Austria, Jordan"
+GROUP,,K,1,,,,"Pick rank 1 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"
+GROUP,,K,2,,,,"Pick rank 2 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"
+GROUP,,K,3,,,,"Pick rank 3 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"
+GROUP,,K,4,,,,"Pick rank 4 for Group K. Valid teams: Portugal, DR Congo, Uzbekistan, Colombia"
+GROUP,,L,1,,,,"Pick rank 1 for Group L. Valid teams: England, Croatia, Ghana, Panama"
+GROUP,,L,2,,,,"Pick rank 2 for Group L. Valid teams: England, Croatia, Ghana, Panama"
+GROUP,,L,3,,,,"Pick rank 3 for Group L. Valid teams: England, Croatia, Ghana, Panama"
+GROUP,,L,4,,,,"Pick rank 4 for Group L. Valid teams: England, Croatia, Ghana, Panama"
+KNOCKOUT,,,,R32,1,,R32 winner slot 1
+KNOCKOUT,,,,R32,2,,R32 winner slot 2
+KNOCKOUT,,,,R32,3,,R32 winner slot 3
+KNOCKOUT,,,,R32,4,,R32 winner slot 4
+KNOCKOUT,,,,R32,5,,R32 winner slot 5
+KNOCKOUT,,,,R32,6,,R32 winner slot 6
+KNOCKOUT,,,,R32,7,,R32 winner slot 7
+KNOCKOUT,,,,R32,8,,R32 winner slot 8
+KNOCKOUT,,,,R32,9,,R32 winner slot 9
+KNOCKOUT,,,,R32,10,,R32 winner slot 10
+KNOCKOUT,,,,R32,11,,R32 winner slot 11
+KNOCKOUT,,,,R32,12,,R32 winner slot 12
+KNOCKOUT,,,,R32,13,,R32 winner slot 13
+KNOCKOUT,,,,R32,14,,R32 winner slot 14
+KNOCKOUT,,,,R32,15,,R32 winner slot 15
+KNOCKOUT,,,,R32,16,,R32 winner slot 16
+KNOCKOUT,,,,R16,1,,R16 winner slot 1
+KNOCKOUT,,,,R16,2,,R16 winner slot 2
+KNOCKOUT,,,,R16,3,,R16 winner slot 3
+KNOCKOUT,,,,R16,4,,R16 winner slot 4
+KNOCKOUT,,,,R16,5,,R16 winner slot 5
+KNOCKOUT,,,,R16,6,,R16 winner slot 6
+KNOCKOUT,,,,R16,7,,R16 winner slot 7
+KNOCKOUT,,,,R16,8,,R16 winner slot 8
+KNOCKOUT,,,,QF,1,,QF winner slot 1
+KNOCKOUT,,,,QF,2,,QF winner slot 2
+KNOCKOUT,,,,QF,3,,QF winner slot 3
+KNOCKOUT,,,,QF,4,,QF winner slot 4
+KNOCKOUT,,,,SF,1,,SF winner slot 1
+KNOCKOUT,,,,SF,2,,SF winner slot 2
+KNOCKOUT,,,,Final,1,,Champion
+BONUS,Champion,,,,,,Team name for team fields; free text allowed for upset/trash talk
+BONUS,Runner-up,,,,,,Team name for team fields; free text allowed for upset/trash talk
+BONUS,Dark Horse,,,,,,Team name for team fields; free text allowed for upset/trash talk
+BONUS,Biggest Flop,,,,,,Team name for team fields; free text allowed for upset/trash talk
+BONUS,Golden Boot Country,,,,,,Team name for team fields; free text allowed for upset/trash talk
+BONUS,Craziest Upset,,,,,,Team name for team fields; free text allowed for upset/trash talk
+BONUS,Trash Talk Line,,,,,,Team name for team fields; free text allowed for upset/trash talk
